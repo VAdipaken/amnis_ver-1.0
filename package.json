@@ -1,0 +1,13 @@
+{
+  "name": "amnis-site",
+  "private": true,
+  "scripts": {
+    "minify": "npx postcss styles.css -o styles.prefixed.css -u autoprefixer && npx cleancss -o styles.min.css styles.prefixed.css && npx terser script.js -o script.min.js -c -m && npx terser calculator.js -o calculator.min.js -c -m && npx terser map-init.js -o map-init.min.js -c -m && npx terser case-study.js -o case-study.min.js -c -m && npx terser gov-customers.js -o gov-customers.min.js -c -m"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "clean-css-cli": "^5.6.3",
+    "postcss-cli": "^11.0.0",
+    "terser": "^5.36.0"
+  }
+}

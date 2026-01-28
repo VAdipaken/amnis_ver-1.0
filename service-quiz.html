@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Помощник выбора услуги | ООО «АМНИС»</title>
+    <meta name="description" content="Интерактивный помощник для выбора подходящей геодезической услуги. Ответьте на несколько вопросов и получите рекомендацию.">
+    <link rel="canonical" href="https://amnisgeo.ru/service-quiz.html">
+    <meta property="og:title" content="Помощник выбора услуги | ООО «АМНИС»">
+    <meta property="og:description" content="Помощник выбора геодезической услуги. ООО «АМНИС».">
+    <meta property="og:image" content="https://amnisgeo.ru/LOGO%20AMNIS.jpg">
+    <meta property="og:url" content="https://amnisgeo.ru/service-quiz.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-step {
+            display: none;
+        }
+        
+        .quiz-step.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .quiz-question {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .quiz-option {
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background: #e8f0fe;
+        }
+        
+        .quiz-option-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        
+        .quiz-option-desc {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+        
+        .quiz-progress {
+            flex: 1;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .quiz-result {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .quiz-result-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-result-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .quiz-result-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .quiz-result-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .quiz-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .quiz-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 90, 160, 0.3);
+        }
+        
+        .quiz-btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .quiz-btn-secondary:hover {
+            background: #f8f9fa;
+        }
+        
+        .quiz-step-counter {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (можно использовать тот же, что на главной) -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="LOGO AMNIS.jpg" alt="ООО «АМНИС»">
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                    <li class="nav-item"><a href="calculator.html" class="nav-link">Калькулятор</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <div class="container">
+                <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <a itemprop="item" href="https://amnisgeo.ru/"> <span itemprop="name">Главная</span> </a>
+                        <meta itemprop="position" content="1">
+                    </li>
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <span itemprop="name">Помощник выбора</span>
+                        <meta itemprop="position" content="2">
+                    </li>
+                </ol>
+            </div>
+        </nav>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://amnisgeo.ru/"},{"@type":"ListItem","position":2,"name":"Помощник выбора","item":"https://amnisgeo.ru/service-quiz.html"}]}
+        </script>
+        <section class="quiz-section" style="padding: 80px 0; background: var(--bg-light);">
+            <div class="container">
+                <div class="quiz-container">
+                    <h1 style="text-align: center; margin-bottom: 40px;">Помощник выбора услуги</h1>
+                    <p style="text-align: center; color: var(--text-light); margin-bottom: 40px;">
+                        Ответьте на несколько вопросов, и мы подберем подходящую услугу для вашего проекта
+                    </p>
+                    
+                    <!-- Step 1 -->
+                    <div class="quiz-step active" data-step="1">
+                        <div class="quiz-step-counter" id="step1Counter">Вопрос 1 из 5</div>
+                        <div class="quiz-question">Что вам нужно сделать?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-value="facade">
+                                <div class="quiz-option-title">🏢 Обмерить здание или фасад</div>
+                                <div class="quiz-option-desc">Нужны точные размеры для проектирования или реконструкции</div>
+                            </div>
+                            <div class="quiz-option" data-value="topography">
+                                <div class="quiz-option-title">🗺️ Сделать топографическую съемку</div>
+                                <div class="quiz-option-desc">Нужен план участка для строительства или оформления документов</div>
+                            </div>
+                            <div class="quiz-option" data-value="laser">
+                                <div class="quiz-option-title">📡 Создать 3D-модель объекта</div>
+                                <div class="quiz-option-desc">Нужно лазерное сканирование для создания точной модели</div>
+                            </div>
+                            <div class="quiz-option" data-value="cadastre">
+                                <div class="quiz-option-title">📋 Оформить документы</div>
+                                <div class="quiz-option-desc">Нужны кадастровые работы, межевание, технический план</div>
+                            </div>
+                            <div class="quiz-option" data-value="demolition">
+                                <div class="quiz-option-title">💥 Проектирование демонтажа</div>
+                                <div class="quiz-option-desc">Нужен проект для сноса или демонтажа здания</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="quiz-step" data-step="2">
+                        <div class="quiz-step-counter">Вопрос 2 из 5</div>
+                        <div class="quiz-question">Какой у вас объект?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-value="residential">
+                                <div class="quiz-option-title">🏠 Жилой дом</div>
+                                <div class="quiz-option-desc">Частный дом, коттедж, дача</div>
+                            </div>
+                            <div class="quiz-option" data-value="industrial">
+                                <div class="quiz-option-title">🏭 Промышленное здание</div>
+                                <div class="quiz-option-desc">Завод, склад, производственное помещение</div>
+                            </div>
+                            <div class="quiz-option" data-value="monument">
+                                <div class="quiz-option-title">🏛️ Памятник архитектуры</div>
+                                <div class="quiz-option-desc">Историческое здание, объект культурного наследия</div>
+                            </div>
+                            <div class="quiz-option" data-value="land">
+                                <div class="quiz-option-title">🌳 Участок земли</div>
+                                <div class="quiz-option-desc">Земельный участок без построек</div>
+                            </div>
+                            <div class="quiz-option" data-value="commercial">
+                                <div class="quiz-option-title">🏢 Коммерческое здание</div>
+                                <div class="quiz-option-desc">Офисное здание, торговый центр, бизнес-центр</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="quiz-step" data-step="3">
+                        <div class="quiz-step-counter">Вопрос 3 из 5</div>
+                        <div class="quiz-question">Какая площадь объекта?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-value="small" 
+                                 data-title-building="До 500 м²" 
+                                 data-desc-building="Небольшой объект"
+                                 data-title-land="До 10 соток" 
+                                 data-desc-land="Небольшой участок">
+                                <div class="quiz-option-title">До 500 м²</div>
+                                <div class="quiz-option-desc">Небольшой объект</div>
+                            </div>
+                            <div class="quiz-option" data-value="medium"
+                                 data-title-building="500 - 5000 м²" 
+                                 data-desc-building="Средний объект"
+                                 data-title-land="10 - 50 соток" 
+                                 data-desc-land="Средний участок">
+                                <div class="quiz-option-title">500 - 5000 м²</div>
+                                <div class="quiz-option-desc">Средний объект</div>
+                            </div>
+                            <div class="quiz-option" data-value="large"
+                                 data-title-building="Более 5000 м²" 
+                                 data-desc-building="Крупный объект"
+                                 data-title-land="Более 50 соток" 
+                                 data-desc-land="Крупный участок">
+                                <div class="quiz-option-title">Более 5000 м²</div>
+                                <div class="quiz-option-desc">Крупный объект</div>
+                            </div>
+                            <div class="quiz-option" data-value="hectares" data-land-only="true">
+                                <div class="quiz-option-title">В гектарах</div>
+                                <div class="quiz-option-desc">Большая территория (участок, промзона)</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="quiz-step" data-step="4">
+                        <div class="quiz-step-counter">Вопрос 4 из 5</div>
+                        <div class="quiz-question">Какие сроки выполнения работ?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-value="urgent">
+                                <div class="quiz-option-title">⚡ Срочно</div>
+                                <div class="quiz-option-desc">Нужны результаты как можно быстрее</div>
+                            </div>
+                            <div class="quiz-option" data-value="normal">
+                                <div class="quiz-option-title">📅 До 14 дней</div>
+                                <div class="quiz-option-desc">Стандартные сроки выполнения</div>
+                            </div>
+                            <div class="quiz-option" data-value="flexible">
+                                <div class="quiz-option-title">📆 30-60 дней</div>
+                                <div class="quiz-option-desc">Сроки не критичны</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="quiz-step" data-step="5">
+                        <div class="quiz-step-counter">Вопрос 5 из 5</div>
+                        <div class="quiz-question">Нужна ли 3D-модель или облако точек?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-value="yes">
+                                <div class="quiz-option-title">✅ Да, нужна 3D-модель</div>
+                                <div class="quiz-option-desc">Для проектирования, визуализации или анализа</div>
+                            </div>
+                            <div class="quiz-option" data-value="no">
+                                <div class="quiz-option-title">❌ Нет, достаточно чертежей</div>
+                                <div class="quiz-option-desc">Нужны только планы и чертежи</div>
+                            </div>
+                            <div class="quiz-option" data-value="maybe">
+                                <div class="quiz-option-title">🤔 Возможно, нужно уточнить</div>
+                                <div class="quiz-option-desc">Не уверен, нужна консультация</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Result -->
+                    <div class="quiz-step" data-step="result">
+                        <div class="quiz-result">
+                            <div class="quiz-result-icon" id="resultIcon">🎯</div>
+                            <div class="quiz-result-title" id="resultTitle">Рекомендуемая услуга</div>
+                            <div class="quiz-result-description" id="resultDescription"></div>
+                            <div class="quiz-result-actions">
+                                <a href="#" class="quiz-btn quiz-btn-primary" id="goToCalculator">Рассчитать стоимость</a>
+                                <a href="index.html#contacts" class="quiz-btn quiz-btn-secondary">Связаться с нами</a>
+                                <button class="quiz-btn quiz-btn-secondary" onclick="location.reload()">Пройти заново</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="quiz-navigation">
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-fill" id="quizProgress"></div>
+                        </div>
+                        <button class="quiz-btn quiz-btn-secondary" id="quizPrevBtn" style="display: none;">Назад</button>
+                        <button class="quiz-btn quiz-btn-primary" id="quizNextBtn">Далее</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            // Структура данных для фильтрации опций
+            const stepFilters = {
+                step2: {
+                    facade: ['residential', 'industrial', 'monument', 'commercial'],
+                    topography: ['land'],
+                    laser: ['residential', 'industrial', 'monument', 'commercial'],
+                    cadastre: ['residential', 'industrial', 'monument', 'commercial', 'land'],
+                    demolition: ['residential', 'industrial', 'monument', 'commercial']
+                },
+                step3: {
+                    land: ['small', 'medium', 'large', 'hectares'],
+                    residential: ['small', 'medium', 'large'],
+                    industrial: ['small', 'medium', 'large'],
+                    monument: ['small', 'medium', 'large'],
+                    commercial: ['small', 'medium', 'large']
+                },
+                step5: {
+                    skip: ['laser', 'topography', 'cadastre']
+                }
+            };
+            
+            const quizData = {
+                currentStep: 1,
+                totalSteps: 5,
+                skippedSteps: [],
+                answers: {},
+                serviceRecommendations: {
+                    facade: {
+                        conditions: [
+                            { step: 1, value: 'facade' },
+                            { step: 2, value: ['residential', 'commercial', 'monument', 'industrial'] },
+                            { step: 3, value: ['small', 'medium', 'large'] }
+                        ],
+                        title: 'Фасадная съемка',
+                        description: 'Идеально подходит для вашего проекта! Фасадная съемка позволит получить точные размеры здания для проектирования вентфасада, реконструкции или реставрации.',
+                        icon: '🏢',
+                        calculatorService: 'facade'
+                    },
+                    topography: {
+                        conditions: [
+                            { step: 1, value: 'topography' },
+                            { step: 2, value: 'land' },
+                            { step: 3, value: 'hectares' }
+                        ],
+                        title: 'Топографическая съемка',
+                        description: 'Для вашего участка идеально подойдет топографическая съемка. Мы создадим точный план местности с указанием всех объектов и коммуникаций.',
+                        icon: '🗺️',
+                        calculatorService: 'topography'
+                    },
+                    laser: {
+                        conditions: [
+                            { step: 1, value: 'laser' }
+                        ],
+                        title: 'Лазерное сканирование',
+                        description: 'Лазерное сканирование - лучший выбор для создания точной 3D-модели вашего объекта. Получите облако точек и детальную модель для проектирования.',
+                        icon: '📡',
+                        calculatorService: 'laser'
+                    },
+                    cadastre: {
+                        conditions: [
+                            { step: 1, value: 'cadastre' }
+                        ],
+                        title: 'Кадастровые работы',
+                        description: 'Для оформления документов на недвижимость нужны кадастровые работы. Мы выполним межевание, подготовим технический план и поможем с постановкой на учет.',
+                        icon: '📋',
+                        calculatorService: 'cadastre'
+                    },
+                    demolition: {
+                        conditions: [
+                            { step: 1, value: 'demolition' }
+                        ],
+                        title: 'Проектирование демонтажа',
+                        description: 'Для безопасного сноса здания необходим проект демонтажа. Мы разработаем проектную документацию с расчетами зон развала и методами защиты.',
+                        icon: '💥',
+                        calculatorService: 'demolition'
+                    }
+                }
+            };
+            
+            const steps = document.querySelectorAll('.quiz-step');
+            const nextBtn = document.getElementById('quizNextBtn');
+            const prevBtn = document.getElementById('quizPrevBtn');
+            const progressFill = document.getElementById('quizProgress');
+            
+            // Обработка выбора опции
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const step = this.closest('.quiz-step');
+                    const stepNum = parseInt(step.dataset.step);
+                    
+                    // Убираем выделение с других опций в этом шаге
+                    step.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Выделяем текущую
+                    this.classList.add('selected');
+                    
+                    // Сохраняем ответ
+                    quizData.answers[stepNum] = this.dataset.value;
+                    
+                    // Если это шаг 1, пересчитываем пропущенные шаги и обновляем счетчик
+                    if (stepNum === 1) {
+                        recalculateSkippedSteps();
+                        const step1Counter = document.getElementById('step1Counter');
+                        if (step1Counter) {
+                            const totalSteps = getTotalSteps();
+                            step1Counter.textContent = `Вопрос 1 из ${totalSteps}`;
+                        }
+                    }
+                });
+            });
+            
+            // Кнопка "Далее"
+            nextBtn.addEventListener('click', () => {
+                const currentStepEl = document.querySelector(`.quiz-step[data-step="${quizData.currentStep}"]`);
+                const selected = currentStepEl.querySelector('.quiz-option.selected');
+                
+                if (!selected) {
+                    alert('Пожалуйста, выберите вариант ответа');
+                    return;
+                }
+                
+                // Пересчитываем пропущенные шаги перед переходом
+                recalculateSkippedSteps();
+                
+                // Получаем следующий шаг с учетом пропущенных
+                const nextStep = getNextStep(quizData.currentStep);
+                
+                if (nextStep === 'result') {
+                    // Показываем результат
+                    showResult();
+                } else if (nextStep <= 5) {
+                    quizData.currentStep = nextStep;
+                    showStep(quizData.currentStep);
+                } else {
+                    // Показываем результат, если это был последний шаг
+                    showResult();
+                }
+            });
+            
+            // Функция пересчета пропущенных шагов
+            function recalculateSkippedSteps() {
+                quizData.skippedSteps = [];
+                const step1Answer = quizData.answers[1];
+                if (step1Answer && !shouldShowStep5(step1Answer)) {
+                    quizData.skippedSteps.push(5);
+                }
+            }
+            
+            // Кнопка "Назад"
+            prevBtn.addEventListener('click', () => {
+                if (quizData.currentStep > 1) {
+                    quizData.currentStep--;
+                    // Очищаем ответы для шагов после текущего
+                    Object.keys(quizData.answers).forEach(step => {
+                        if (parseInt(step) > quizData.currentStep) {
+                            delete quizData.answers[step];
+                        }
+                    });
+                    // Пересчитываем пропущенные шаги
+                    recalculateSkippedSteps();
+                    showStep(quizData.currentStep);
+                }
+            });
+            
+            // Функция фильтрации опций для шага 2
+            function filterStep2Options(step1Answer) {
+                const step2El = document.querySelector('.quiz-step[data-step="2"]');
+                const allowedValues = stepFilters.step2[step1Answer] || [];
+                
+                step2El.querySelectorAll('.quiz-option').forEach(option => {
+                    const value = option.dataset.value;
+                    if (allowedValues.includes(value)) {
+                        option.style.display = '';
+                    } else {
+                        option.style.display = 'none';
+                        option.classList.remove('selected');
+                        // Очищаем ответ, если опция была выбрана
+                        if (quizData.answers[2] === value) {
+                            delete quizData.answers[2];
+                        }
+                    }
+                });
+            }
+            
+            // Функция фильтрации опций для шага 3
+            function filterStep3Options(step2Answer) {
+                const step3El = document.querySelector('.quiz-step[data-step="3"]');
+                const allowedValues = stepFilters.step3[step2Answer] || [];
+                const isLand = step2Answer === 'land';
+                
+                step3El.querySelectorAll('.quiz-option').forEach(option => {
+                    const value = option.dataset.value;
+                    const titleEl = option.querySelector('.quiz-option-title');
+                    const descEl = option.querySelector('.quiz-option-desc');
+                    
+                    // Проверяем, нужно ли показывать опцию
+                    if (allowedValues.includes(value)) {
+                        option.style.display = '';
+                        
+                        // Обновляем тексты в зависимости от типа объекта
+                        if (isLand && option.dataset.titleLand) {
+                            titleEl.textContent = option.dataset.titleLand;
+                            descEl.textContent = option.dataset.descLand;
+                        } else if (!isLand && option.dataset.titleBuilding) {
+                            titleEl.textContent = option.dataset.titleBuilding;
+                            descEl.textContent = option.dataset.descBuilding;
+                        }
+                    } else {
+                        option.style.display = 'none';
+                        option.classList.remove('selected');
+                        // Очищаем ответ, если опция была выбрана
+                        if (quizData.answers[3] === value) {
+                            delete quizData.answers[3];
+                        }
+                    }
+                });
+            }
+            
+            // Функция проверки, нужно ли показывать шаг 5
+            function shouldShowStep5(step1Answer) {
+                return !stepFilters.step5.skip.includes(step1Answer);
+            }
+            
+            // Функция получения следующего шага с учетом пропущенных
+            function getNextStep(currentStep) {
+                let nextStep = currentStep + 1;
+                
+                // Проверяем, нужно ли пропустить шаг 5
+                if (nextStep === 5) {
+                    const step1Answer = quizData.answers[1];
+                    if (!shouldShowStep5(step1Answer)) {
+                        quizData.skippedSteps.push(5);
+                        return 'result';
+                    }
+                }
+                
+                return nextStep;
+            }
+            
+            // Функция получения общего количества шагов (с учетом пропущенных)
+            function getTotalSteps() {
+                const step1Answer = quizData.answers[1];
+                if (!step1Answer) {
+                    return 5; // По умолчанию показываем 5 шагов
+                }
+                const skipStep5 = !shouldShowStep5(step1Answer);
+                return skipStep5 ? 4 : 5;
+            }
+            
+            function showStep(stepNum) {
+                steps.forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Применяем фильтры перед показом шага
+                if (stepNum === 2) {
+                    const step1Answer = quizData.answers[1];
+                    if (step1Answer) {
+                        filterStep2Options(step1Answer);
+                    }
+                } else if (stepNum === 3) {
+                    const step2Answer = quizData.answers[2];
+                    if (step2Answer) {
+                        filterStep3Options(step2Answer);
+                    }
+                }
+                
+                const stepEl = document.querySelector(`.quiz-step[data-step="${stepNum}"]`);
+                if (stepEl) {
+                    stepEl.classList.add('active');
+                    
+                    // Обновляем счетчик шагов
+                    const totalSteps = getTotalSteps();
+                    const stepCounter = stepEl.querySelector('.quiz-step-counter');
+                    if (stepCounter) {
+                        // Вычисляем реальный номер шага с учетом пропущенных
+                        let realStepNum = stepNum;
+                        quizData.skippedSteps.forEach(skipped => {
+                            if (skipped < stepNum) realStepNum--;
+                        });
+                        stepCounter.textContent = `Вопрос ${realStepNum} из ${totalSteps}`;
+                    }
+                }
+                
+                // Обновляем прогресс
+                const totalSteps = getTotalSteps();
+                let realStepNum = stepNum;
+                quizData.skippedSteps.forEach(skipped => {
+                    if (skipped < stepNum) realStepNum--;
+                });
+                const progress = (realStepNum / totalSteps) * 100;
+                progressFill.style.width = progress + '%';
+                
+                // Обновляем кнопки
+                prevBtn.style.display = stepNum > 1 ? 'block' : 'none';
+                const isLastStep = (stepNum === 5 && shouldShowStep5(quizData.answers[1])) || 
+                                   (stepNum === 4 && !shouldShowStep5(quizData.answers[1]));
+                nextBtn.textContent = isLastStep ? 'Узнать результат' : 'Далее';
+            }
+            
+            function showResult() {
+                // Определяем рекомендуемую услугу
+                let recommendedService = null;
+                let maxMatches = 0;
+                
+                for (const [serviceKey, service] of Object.entries(quizData.serviceRecommendations)) {
+                    let matches = 0;
+                    let totalConditions = 0;
+                    
+                    service.conditions.forEach(condition => {
+                        totalConditions++;
+                        const answer = quizData.answers[condition.step];
+                        if (Array.isArray(condition.value)) {
+                            if (condition.value.includes(answer)) {
+                                matches++;
+                            }
+                        } else if (answer === condition.value) {
+                            matches++;
+                        }
+                    });
+                    
+                    const matchRatio = matches / totalConditions;
+                    if (matchRatio > maxMatches) {
+                        maxMatches = matchRatio;
+                        recommendedService = service;
+                    }
+                }
+                
+                // Если не нашли точное совпадение, используем первый ответ
+                if (!recommendedService) {
+                    const firstAnswer = quizData.answers[1];
+                    if (firstAnswer === 'facade') recommendedService = quizData.serviceRecommendations.facade;
+                    else if (firstAnswer === 'topography') recommendedService = quizData.serviceRecommendations.topography;
+                    else if (firstAnswer === 'laser') recommendedService = quizData.serviceRecommendations.laser;
+                    else if (firstAnswer === 'cadastre') recommendedService = quizData.serviceRecommendations.cadastre;
+                    else if (firstAnswer === 'demolition') recommendedService = quizData.serviceRecommendations.demolition;
+                    else recommendedService = quizData.serviceRecommendations.facade; // По умолчанию
+                }
+                
+                // Показываем результат
+                document.getElementById('resultIcon').textContent = recommendedService.icon;
+                document.getElementById('resultTitle').textContent = recommendedService.title;
+                document.getElementById('resultDescription').textContent = recommendedService.description;
+                
+                // Настраиваем кнопку перехода в калькулятор
+                const calcBtn = document.getElementById('goToCalculator');
+                calcBtn.href = `calculator.html?service=${recommendedService.calculatorService}`;
+                
+                // Обновляем прогресс до 100%
+                progressFill.style.width = '100%';
+                
+                // Скрываем навигацию и показываем результат
+                document.querySelector('.quiz-navigation').style.display = 'none';
+                const resultStep = document.querySelector('.quiz-step[data-step="result"]');
+                resultStep.classList.add('active');
+                resultStep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        })();
+    </script>
+</body>
+</html>

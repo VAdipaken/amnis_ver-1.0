@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление проектов на карту - ООО «АМНИС»</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .add-projects-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .projects-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .projects-table th,
+        .projects-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        .projects-table th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        .projects-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .projects-table input,
+        .projects-table textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .projects-table textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .file-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .btn-load-csv,
+        .btn-save-csv {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        .btn-load-csv:hover,
+        .btn-save-csv:hover {
+            background: #218838;
+        }
+        .btn-add-row {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .btn-add-row:hover {
+            background: var(--accent-color);
+        }
+        .btn-remove-row {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-remove-row:hover {
+            background: #c82333;
+        }
+        .btn-save {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        .btn-save:hover {
+            background: #218838;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        .instructions ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="logo">
+                    <img src="LOGO AMNIS.jpg" alt="ООО «АМНИС»">
+                </a>
+                <a href="/" class="nav-link">← Вернуться на главную</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="add-projects-container">
+            <h1>Добавление проектов на карту</h1>
+            
+            <div class="instructions">
+                <h3>📝 Как редактировать координаты на карте:</h3>
+                <ol>
+                    <li><strong>Загрузите существующий файл:</strong> Нажмите "📥 Загрузить Map_reestr.txt" чтобы загрузить текущие данные</li>
+                    <li><strong>Отредактируйте координаты:</strong> Измените значения в колонках "Широта (Lat)" и "Долгота (Lon)"</li>
+                    <li><strong>Добавьте новые записи:</strong> Используйте кнопку "+ Добавить строку" для новых проектов</li>
+                    <li><strong>Сохраните изменения:</strong> Нажмите "💾 Сохранить в Map_reestr.txt (CSV)" и скачайте файл</li>
+                    <li><strong>Замените файл:</strong> Замените файл <code>D:\Cursor\1\uploads\Map_reestr.txt</code> скачанным файлом</li>
+                    <li><strong>Обновите карту:</strong> Вернитесь на главную страницу и нажмите "Обновить карту"</li>
+                </ol>
+                <p><strong>💡 Совет:</strong> Координаты в формате WGS 84 [широта, долгота]. Для Санкт-Петербурга: широта ~59.9, долгота ~30.3</p>
+            </div>
+
+            <div class="file-actions">
+                <button class="btn-load-csv" onclick="loadCsvFile()">📥 Загрузить Map_reestr.txt</button>
+                <button class="btn-add-row" onclick="addRow()">+ Добавить строку</button>
+                <button class="btn-save" onclick="saveProjects()">Сохранить проекты в JSON</button>
+                <button class="btn-save-csv" onclick="saveCsvFile()">💾 Сохранить в Map_reestr.txt (CSV)</button>
+            </div>
+
+            <table class="projects-table" id="projectsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Местоположение</th>
+                        <th>Широта (Lat)</th>
+                        <th>Долгота (Lon)</th>
+                        <th>Год</th>
+                        <th>Тип работ</th>
+                        <th>Регион</th>
+                        <th>Клиент</th>
+                        <th>Задача</th>
+                        <th>Решение</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="projectsTableBody">
+                    <!-- Строки будут добавлены через JavaScript -->
+                </tbody>
+            </table>
+
+            <div id="resultMessage" style="margin-top: 20px; padding: 15px; border-radius: 4px; display: none;"></div>
+        </div>
+    </main>
+
+    <script>
+        let rowCount = 0;
+
+        function addRow() {
+            rowCount++;
+            const tbody = document.getElementById('projectsTableBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="number" name="id" value="${6 + rowCount}" min="7"></td>
+                <td><input type="text" name="title" placeholder="Название проекта"></td>
+                <td><input type="text" name="location" placeholder="Местоположение"></td>
+                <td><input type="number" step="any" name="lat" placeholder="59.934543"></td>
+                <td><input type="number" step="any" name="lon" placeholder="30.301235"></td>
+                <td><input type="number" name="year" value="2024" min="2021" max="2024"></td>
+                <td>
+                    <select name="type">
+                        <option value="cadastre">cadastre</option>
+                        <option value="survey">survey</option>
+                        <option value="monitoring">monitoring</option>
+                        <option value="facade">facade</option>
+                        <option value="laser">laser</option>
+                        <option value="construction">construction</option>
+                        <option value="topography">topography</option>
+                    </select>
+                </td>
+                <td>
+                    <select name="region">
+                        <option value="spb">spb</option>
+                        <option value="moscow">moscow</option>
+                        <option value="lo">lo</option>
+                        <option value="mo">mo</option>
+                        <option value="other">other</option>
+                    </select>
+                </td>
+                <td><input type="text" name="client" placeholder="Название клиента"></td>
+                <td><textarea name="challenge" placeholder="Описание задачи"></textarea></td>
+                <td><textarea name="solution" placeholder="Описание решения"></textarea></td>
+                <td><button class="btn-remove-row" onclick="removeRow(this)">Удалить</button></td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function removeRow(btn) {
+            btn.closest('tr').remove();
+        }
+
+        async function saveProjects() {
+            const tbody = document.getElementById('projectsTableBody');
+            const rows = tbody.querySelectorAll('tr');
+            const newProjects = [];
+
+            // Загружаем существующие проекты
+            let existingProjects = [];
+            try {
+                const response = await fetch('assets/data/projects.json');
+                if (response.ok) {
+                    existingProjects = await response.json();
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки существующих проектов:', error);
+            }
+
+            // Собираем данные из таблицы
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input, select, textarea');
+                const project = {};
+                
+                inputs.forEach(input => {
+                    const name = input.name;
+                    if (name === 'id') {
+                        project.id = parseInt(input.value) || null;
+                    } else if (name === 'lat' || name === 'lon') {
+                        if (!project.coordinates) project.coordinates = [];
+                        if (name === 'lat') {
+                            project.coordinates[0] = parseFloat(input.value) || null;
+                        } else {
+                            project.coordinates[1] = parseFloat(input.value) || null;
+                        }
+                    } else if (name === 'year') {
+                        project.year = parseInt(input.value) || 2024;
+                    } else if (input.value && input.value.trim()) {
+                        project[name] = input.value.trim();
+                    }
+                });
+
+                // Проверяем валидность данных
+                if (project.id && project.title && project.coordinates && 
+                    project.coordinates.length === 2 && 
+                    project.coordinates[0] && project.coordinates[1]) {
+                    
+                    // Добавляем обязательные поля с значениями по умолчанию
+                    project.date = project.date || project.year?.toString() || '2024';
+                    project.results = project.results || [
+                        'Работы выполнены в срок',
+                        'Высокое качество',
+                        'Соответствие требованиям'
+                    ];
+                    project.tenderLinks = project.tenderLinks || [];
+                    project.photos = project.photos || [];
+                    project.caseLink = `case-study.html?id=${project.id}`;
+                    
+                    newProjects.push(project);
+                }
+            });
+
+            if (newProjects.length === 0) {
+                showMessage('Нет валидных проектов для сохранения. Заполните хотя бы ID, название и координаты.', 'error');
+                return;
+            }
+
+            // Объединяем существующие и новые проекты
+            const allProjects = [...existingProjects, ...newProjects];
+            
+            // Сортируем по ID
+            allProjects.sort((a, b) => a.id - b.id);
+
+            // Сохраняем в JSON (в реальном приложении это должно быть через сервер)
+            const jsonData = JSON.stringify(allProjects, null, 2);
+            
+            // Показываем результат
+            showMessage(`Подготовлено ${newProjects.length} новых проектов. JSON данные готовы для сохранения.`, 'success');
+            
+            // Создаем ссылку для скачивания
+            const blob = new Blob([jsonData], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'projects-updated.json';
+            a.textContent = 'Скачать обновленный JSON';
+            a.style.display = 'block';
+            a.style.marginTop = '10px';
+            a.style.padding = '10px';
+            a.style.background = '#007bff';
+            a.style.color = 'white';
+            a.style.textDecoration = 'none';
+            a.style.borderRadius = '4px';
+            a.style.textAlign = 'center';
+            
+            const messageDiv = document.getElementById('resultMessage');
+            messageDiv.appendChild(a);
+            
+            // Также выводим в консоль для копирования
+            console.log('JSON данные для projects.json:');
+            console.log(jsonData);
+        }
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('resultMessage');
+            messageDiv.textContent = text;
+            messageDiv.style.display = 'block';
+            messageDiv.style.background = type === 'error' ? '#f8d7da' : '#d4edda';
+            messageDiv.style.color = type === 'error' ? '#721c24' : '#155724';
+            messageDiv.style.border = `1px solid ${type === 'error' ? '#f5c6cb' : '#c3e6cb'}`;
+        }
+
+        // Функция загрузки CSV файла
+        async function loadCsvFile() {
+            try {
+                const response = await fetch('uploads/Map_reestr.txt');
+                if (!response.ok) {
+                    showMessage('Не удалось загрузить файл Map_reestr.txt', 'error');
+                    return;
+                }
+                const text = await response.text();
+                const lines = text.split(/\r?\n/).filter(line => line.trim());
+                
+                if (lines.length <= 1) {
+                    showMessage('Файл пуст или содержит только заголовки', 'error');
+                    return;
+                }
+
+                // Очищаем таблицу
+                const tbody = document.getElementById('projectsTableBody');
+                tbody.innerHTML = '';
+
+                // Парсим CSV строки
+                const parseCsvLine = (line) => {
+                    const result = [];
+                    let current = '';
+                    let inQuotes = false;
+                    for (let i = 0; i < line.length; i++) {
+                        const char = line[i];
+                        if (char === '"') {
+                            if (inQuotes && line[i + 1] === '"') {
+                                current += '"';
+                                i++;
+                            } else {
+                                inQuotes = !inQuotes;
+                            }
+                        } else if (char === ',' && !inQuotes) {
+                            result.push(current);
+                            current = '';
+                        } else {
+                            current += char;
+                        }
+                    }
+                    result.push(current);
+                    return result;
+                };
+
+                // Пропускаем заголовок и добавляем строки
+                for (let i = 1; i < lines.length; i++) {
+                    const [title, coords] = parseCsvLine(lines[i]);
+                    if (!title || !coords) continue;
+                    
+                    const parts = coords.split(',').map(v => v.trim());
+                    if (parts.length !== 2) continue;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><input type="text" name="title" value="${title.replace(/"/g, '&quot;')}" placeholder="Название проекта"></td>
+                        <td><input type="number" step="0.000001" name="lat" value="${parts[0]}" placeholder="Широта"></td>
+                        <td><input type="number" step="0.000001" name="lon" value="${parts[1]}" placeholder="Долгота"></td>
+                        <td><button class="btn-remove-row" onclick="removeRow(this)">Удалить</button></td>
+                    `;
+                    tbody.appendChild(row);
+                }
+
+                showMessage(`Загружено ${tbody.querySelectorAll('tr').length} записей из Map_reestr.txt`, 'success');
+            } catch (error) {
+                console.error('Ошибка загрузки CSV:', error);
+                showMessage('Ошибка загрузки файла: ' + error.message, 'error');
+            }
+        }
+
+        // Функция сохранения в CSV формат
+        function saveCsvFile() {
+            const tbody = document.getElementById('projectsTableBody');
+            const rows = tbody.querySelectorAll('tr');
+            
+            if (rows.length === 0) {
+                showMessage('Нет данных для сохранения', 'error');
+                return;
+            }
+
+            let csv = '"Предмет тендера","Координаты WGS84"\n';
+
+            rows.forEach(row => {
+                const titleInput = row.querySelector('input[name="title"]');
+                const latInput = row.querySelector('input[name="lat"]');
+                const lonInput = row.querySelector('input[name="lon"]');
+                
+                if (!titleInput || !latInput || !lonInput) return;
+                
+                const title = titleInput.value.trim();
+                const lat = latInput.value.trim();
+                const lon = lonInput.value.trim();
+                
+                if (!title || !lat || !lon) return;
+                
+                // Экранируем кавычки в названии
+                const escapedTitle = title.replace(/"/g, '""');
+                csv += `"${escapedTitle}","${lat},${lon}"\n`;
+            });
+
+            // Создаем ссылку для скачивания
+            const blob = new Blob([csv], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Map_reestr.txt';
+            a.textContent = 'Скачать Map_reestr.txt';
+            a.style.display = 'block';
+            a.style.marginTop = '10px';
+            a.style.padding = '10px';
+            a.style.background = '#28a745';
+            a.style.color = 'white';
+            a.style.textDecoration = 'none';
+            a.style.borderRadius = '4px';
+            a.style.textAlign = 'center';
+            
+            const messageDiv = document.getElementById('resultMessage');
+            messageDiv.innerHTML = '';
+            messageDiv.style.display = 'block';
+            messageDiv.style.background = '#d4edda';
+            messageDiv.style.color = '#155724';
+            messageDiv.style.border = '1px solid #c3e6cb';
+            messageDiv.textContent = `Подготовлено ${rows.length} записей. `;
+            messageDiv.appendChild(a);
+            
+            showMessage(`Подготовлено ${rows.length} записей для сохранения в CSV`, 'success');
+        }
+
+        // Добавляем первую строку при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            addRow();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геодезические услуги и лазерное сканирование | ООО «АМНИС»</title>
+    <meta name="description" content="Профессиональные геодезические работы и лазерное сканирование в Санкт-Петербурге и регионах России. Точность измерений до ±1 мм на 1 км. Бесплатный расчет стоимости.">
+    <meta property="og:title" content="Геодезические услуги и лазерное сканирование | ООО «АМНИС»">
+    <meta property="og:description" content="Профессиональные геодезические работы и лазерное сканирование зданий и сооружений. ООО «АМНИС» работает по всей России с 2019 года.">
+    <meta property="og:image" content="https://amnisgeo.ru/LOGO%20AMNIS.jpg">
+    <meta property="og:url" content="https://amnisgeo.ru/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Геодезические услуги и лазерное сканирование | ООО «АМНИС»">
+    <meta name="twitter:description" content="Профессиональные геодезические работы и лазерное сканирование. ООО «АМНИС» — СПб и регионы России.">
+    <meta name="twitter:image" content="https://amnisgeo.ru/LOGO%20AMNIS.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%232c5aa0'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Arial'>А</text></svg>" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="LOGO AMNIS.jpg" sizes="180x180">
+    <meta name="theme-color" content="#2c5aa0">
+    <link rel="canonical" href="https://amnisgeo.ru/">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+    <!-- Leaflet Maps (OpenStreetMap) - бесплатно, без ключа -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "ООО «АМНИС»",
+        "url": "https://amnisgeo.ru",
+        "logo": "https://amnisgeo.ru/LOGO%20AMNIS.jpg",
+        "description": "Геодезические услуги и лазерное сканирование в Санкт-Петербурге и регионах России",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Митрофаньевское шоссе, дом 27, литер А, офис 10/6",
+            "addressLocality": "Санкт-Петербург",
+            "postalCode": "196084",
+            "addressCountry": "RU"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+7-921-625-34-41",
+            "contactType": "customer service",
+            "email": "amnis-info@yandex.ru"
+        },
+        "sameAs": [
+            "https://t.me/amnis_geo_bot"
+        ],
+        "foundingDate": "2019-02-01",
+        "areaServed": "RU"
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "ООО «АМНИС»",
+        "image": "https://amnisgeo.ru/LOGO%20AMNIS.jpg",
+        "priceRange": "$$",
+        "telephone": "+7-921-625-34-41",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Митрофаньевское шоссе, дом 27, литер А, офис 10/6",
+            "addressLocality": "Санкт-Петербург",
+            "postalCode": "196084",
+            "addressCountry": "RU"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "59.934543",
+            "longitude": "30.301235"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+        }
+    }
+    </script>
+    
+    <!-- Service Schema для услуг -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [
+            {
+                "@type": "Service",
+                "name": "Фасадная съемка",
+                "description": "Фасадная съемка и архитектурные обмеры зданий. Архитектурные обмеры зданий, съемка фасадов тахеометром, лазерное сканирование фасадов зданий, обмер памятников архитектуры.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "10",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "10",
+                        "priceCurrency": "RUB",
+                        "unitCode": "MTK",
+                        "unitText": "м²"
+                    }
+                }
+            },
+            {
+                "@type": "Service",
+                "name": "Лазерное сканирование местности",
+                "description": "Лазерное сканирование зданий, сооружений и территорий. Лазерное сканирование зданий и сооружений, помещений, наземное лазерное сканирование, определение объемов сыпучих материалов.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "20000",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "20000",
+                        "priceCurrency": "RUB",
+                        "unitCode": "HAR",
+                        "unitText": "га"
+                    }
+                }
+            },
+            {
+                "@type": "Service",
+                "name": "Геодезические изыскания",
+                "description": "Инженерно-геодезические изыскания для строительства. Топографическая съемка, геологические изыскания, экологические изыскания, геодезическое сопровождение строительства.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "45000",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "45000",
+                        "priceCurrency": "RUB",
+                        "unitCode": "HAR",
+                        "unitText": "га"
+                    }
+                }
+            },
+            {
+                "@type": "Service",
+                "name": "Топографическая съемка",
+                "description": "Топографическая съемка и инженерная геодезия. Топосъемка участка, ландшафтная съемка участка, подеревная топографическая съемка, тахеометрическая съемка.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "45000",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "45000",
+                        "priceCurrency": "RUB",
+                        "unitCode": "HAR",
+                        "unitText": "га"
+                    }
+                }
+            },
+            {
+                "@type": "Service",
+                "name": "Кадастровые работы",
+                "description": "Кадастровые работы и межевание. Межевание земельных участков, постановка на кадастровый учет, технический план здания, вынос границ участка в натуру.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "18000",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "18000",
+                        "priceCurrency": "RUB",
+                        "unitText": "участок"
+                    }
+                }
+            },
+            {
+                "@type": "Service",
+                "name": "Проектирование демонтажа зданий",
+                "description": "Разработка проектно-сметной документации по сносу и демонтажу объектов. Проект организации работ по сносу, проектно-сметная документация на демонтаж, расчеты зон развала и опасных зон.",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "ООО «АМНИС»"
+                },
+                "areaServed": {
+                    "@type": "Country",
+                    "name": "Россия"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "34000",
+                    "priceCurrency": "RUB",
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "34000",
+                        "priceCurrency": "RUB",
+                        "unitText": "объект"
+                    }
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <span class="company-name">ООО «АМНИС»</span>
+                    <span class="top-bar-text">Геодезические услуги и лазерное сканирование с 2019 года</span>
+                </div>
+                <div class="top-bar-center">
+                    <a href="mailto:amnis-info@yandex.ru" class="top-bar-email">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        amnis-info@yandex.ru
+                    </a>
+                    <div class="top-bar-social">
+                        <a href="https://t.me/amnis_geo_bot" target="_blank" class="social-icon" title="Telegram" aria-label="Telegram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.174 1.858-.924 6.664-1.304 8.844-.168.96-.5 1.281-.82 1.313-.7.063-1.23-.461-1.908-.902-1.056-.693-1.653-1.124-2.678-1.801-1.185-.78-.417-1.21.258-1.912.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.118.095.151.223.167.313.015.09.033.297.018.461z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="contact-info">
+                        <a href="tel:+79216253441" class="phone">+7 (921) 625–34–41</a>
+                        <span class="address">г. Санкт-Петербург, Митрофаньевское ш., д. 27 лит. А</span>
+                        <button class="city-selector-btn" id="citySelectorBtn" title="Изменить город">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="selectedCity">Санкт-Петербург</span>
+                        </button>
+                    </div>
+                    <button class="cta-button-top" id="topCtaBtn" onclick="window.location.href='calculator.html'">Рассчитать стоимость</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <ul class="nav-menu">
+                    <li class="nav-item nav-logo-item">
+                        <a href="/" class="logo">
+                            <img src="LOGO AMNIS.jpg" alt="ООО «АМНИС»">
+                        </a>
+                    </li>
+                    <li class="nav-item nav-item-dropdown">
+                        <a href="#services" class="nav-link">
+                            Услуги
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="dropdown-arrow">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="nav-dropdown">
+                            <li><a href="#services" class="nav-dropdown-link">Обмерные работы</a>
+                                <ul class="nav-dropdown-sub">
+                                    <li><a href="calculator.html?service=facade" class="nav-dropdown-link">Фасадная съемка</a></li>
+                                    <li><a href="calculator.html?service=facade" class="nav-dropdown-link">Архитектурные обмеры</a></li>
+                                    <li><a href="calculator.html?service=facade" class="nav-dropdown-link">Обмер памятников</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#services" class="nav-dropdown-link">3D моделирование</a>
+                                <ul class="nav-dropdown-sub">
+                                    <li><a href="calculator.html?service=laser" class="nav-dropdown-link">Лазерное сканирование</a></li>
+                                    <li><a href="calculator.html?service=laser" class="nav-dropdown-link">Облако точек</a></li>
+                                    <li><a href="calculator.html?service=laser" class="nav-dropdown-link">3D модели зданий</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#services" class="nav-dropdown-link">Изыскания</a>
+                                <ul class="nav-dropdown-sub">
+                                    <li><a href="calculator.html?service=survey" class="nav-dropdown-link">Геодезические изыскания</a></li>
+                                    <li><a href="calculator.html?service=topography" class="nav-dropdown-link">Топографическая съемка</a></li>
+                                    <li><a href="calculator.html?service=geology" class="nav-dropdown-link">Геологические изыскания</a></li>
+                                    <li><a href="calculator.html?service=ecology" class="nav-dropdown-link">Экологические изыскания</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#services" class="nav-dropdown-link">Обследование и аудит</a>
+                                <ul class="nav-dropdown-sub">
+                                    <li><a href="calculator.html?service=construction" class="nav-dropdown-link">Геодезическое сопровождение</a></li>
+                                    <li><a href="calculator.html?service=cadastre" class="nav-dropdown-link">Кадастровые работы</a></li>
+                                    <li><a href="calculator.html?service=demolition" class="nav-dropdown-link">Проектирование демонтажа</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="#about" class="nav-link">О компании</a></li>
+                    <li class="nav-item"><a href="#portfolio" class="nav-link">Примеры работ</a></li>
+                    <li class="nav-item"><a href="service-quiz.html" class="nav-link">Помощник выбора</a></li>
+                    <li class="nav-item"><a href="gov-customers.html" class="nav-link nav-link-highlight">
+                        Госзаказчикам
+                        <span class="nav-badge">44-ФЗ/223-ФЗ</span>
+                    </a></li>
+                    <li class="nav-item"><a href="calculator.html" class="nav-link">Калькулятор</a></li>
+                    <li class="nav-item"><a href="#guarantees" class="nav-link">Гарантии</a></li>
+                    <li class="nav-item"><a href="#equipment" class="nav-link">Оборудование</a></li>
+                    <li class="nav-item"><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <div class="container">
+                <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                        <a itemprop="item" href="https://amnisgeo.ru/">
+                            <span itemprop="name">Главная</span>
+                        </a>
+                        <meta itemprop="position" content="1">
+                    </li>
+                </ol>
+            </div>
+        </nav>
+        
+        <!-- BreadcrumbList Schema -->
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Главная",
+                    "item": "https://amnisgeo.ru/"
+                }
+            ]
+        }
+        </script>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <video class="hero-video" autoplay muted loop playsinline preload="auto">
+                <!-- Локальное видео - поместите файл hero-video.mp4 в папку assets/video/ -->
+                <source src="assets/video/hero-video.mp4" type="video/mp4">
+                <!-- Альтернативный формат WebM (опционально) -->
+                <source src="assets/video/hero-video.webm" type="video/webm">
+                <!-- Fallback на градиент если видео не загрузится -->
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Лазерные технологии в геодезических работах</h1>
+                    <p class="hero-subtitle">Результаты измерений с точностью до ±1 мм на 1 км</p>
+                    
+                    <h2 class="visually-hidden">Ключевые преимущества</h2>
+                    <div class="hero-features">
+                        <div class="hero-feature-block">
+                            <div class="hero-feature-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <h3>Парк сканеров под разные задачи</h3>
+                        </div>
+                        <div class="hero-feature-block">
+                            <div class="hero-feature-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <h3>Опыт 3D-сканирования с 2019 года</h3>
+                        </div>
+                        <div class="hero-feature-block">
+                            <div class="hero-feature-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <h3>Расчет точной стоимости обмеров в день обращения</h3>
+                        </div>
+                        <div class="hero-feature-block">
+                            <div class="hero-feature-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <h3>Работаем по всей РФ и за рубежом. Есть филиалы в регионах</h3>
+                        </div>
+                    </div>
+                    
+                    <h2 class="visually-hidden">Услуги и цены</h2>
+                    <div class="hero-services">
+                        <div class="hero-service-item">
+                            <h3>Геодезическое сопровождение строительства</h3>
+                            <p class="service-price">от 10 000 руб. в день</p>
+                            <a href="#services" class="service-link">Подробнее →</a>
+                        </div>
+                        <div class="hero-service-item">
+                            <h3>Фасадная съемка и Архитектурные обмеры</h3>
+                            <p class="service-price">от 10 руб. за м²</p>
+                            <a href="#services" class="service-link">Подробнее →</a>
+                        </div>
+                        <div class="hero-service-item">
+                            <h3>Лазерное сканирование</h3>
+                            <p class="service-price">от 30 руб. за м²</p>
+                            <a href="#services" class="service-link">Подробнее →</a>
+                        </div>
+                        <div class="hero-service-item">
+                            <h3>Геодезические изыскания</h3>
+                            <p class="service-price">от 45 000 рублей</p>
+                            <a href="#services" class="service-link">Подробнее →</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta">
+                        <h2>Бесплатный расчет стоимости геодезических работ</h2>
+                        <p>Получите лучшее коммерческое предложение через 30 минут</p>
+                        <div class="hero-cta-buttons">
+                            <a href="calculator.html" class="cta-button primary">Онлайн-калькулятор</a>
+                            <a href="service-quiz.html" class="cta-button secondary">Помощник выбора услуги</a>
+                            <button class="cta-button secondary" id="heroCtaBtn">Заполнить форму</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Gallery Section -->
+        <section id="certificates" class="certificates-section">
+            <div class="container">
+                <h2>Сертификаты и лицензии</h2>
+                <p class="section-subtitle">Наши документы подтверждают профессионализм и соответствие всем требованиям</p>
+                
+                <div class="certificates-grid">
+                    <div class="certificate-item" data-certificate="license">
+                        <div class="certificate-image">
+                            <img src="images/certificates/minkult.jpg" alt="Лицензия на объекты культурного наследия" loading="lazy">
+                        </div>
+                        <h3>Лицензия на объекты культурного наследия</h3>
+                        <p>№ Л040-00103-00/01872914</p>
+                    </div>
+                    
+                    <div class="certificate-item" data-certificate="sro">
+                        <div class="certificate-image">
+                            <img src="images/certificates/sro-admission.jpg" alt="Допуск СРО" loading="lazy">
+                        </div>
+                        <h3>Допуск СРО</h3>
+                        <p>Свидетельство о допуске к работам</p>
+                    </div>
+                    
+                    <div class="certificate-item" data-certificate="verification">
+                        <div class="certificate-image">
+                            <img src="images/certificates/poverka.png" alt="Поверка оборудования" loading="lazy">
+                        </div>
+                        <h3>Поверка оборудования</h3>
+                        <p>Сертификаты поверки измерительных приборов</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificate Modal -->
+        <div id="certificateModal" class="certificate-modal">
+            <div class="certificate-modal-content">
+                <span class="certificate-modal-close">&times;</span>
+                <img id="certificateModalImage" src="" alt="Изображение сертификата или лицензии">
+            </div>
+        </div>
+
+        <!-- Trust Badge Section -->
+        <section class="trust-badge-section">
+            <div class="container">
+                <div class="trust-badges-grid">
+                    <div class="trust-badge-item" data-tooltip="ИНН 7801658531 подтвержден">
+                        <div class="badge-icon egrul">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5c-4.667 0-8.667 1.666-8.667 4v4c0 4.667 4.667 7.333 8.667 7.333s8.667-2.666 8.667-7.333v-4c0-2.334-4-4-8.667-4z" />
+                                <path d="M9 12l2 2l4-4" />
+                            </svg>
+                        </div>
+                        <div class="badge-content">
+                            <h3><span style="color: #28a745;">✓</span> Проверено по ЕГРЮЛ</h3>
+                            <p>ИНН 7801658531 подтвержден</p>
+                            <a href="https://checko.ru/company/amnis-1197847021811" target="_blank" class="badge-link">Проверить компанию →</a>
+                        </div>
+                    </div>
+                    <div class="trust-badge-item" data-tooltip="Рейтинг доверия компании на checko.ru">
+                        <div class="badge-icon rating">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M11.5 3l1.6 3.3l3.7 .5l-2.7 2.6l.6 3.6l-3.3 -1.7l-3.3 1.7l.6 -3.6l-2.7 -2.6l3.7 -.5l1.6 -3.3z"/>
+                                <path d="M17.5 9.3l.9 .8l1.1 .2l-.8 1l.2 1.1l-.9 -.5l-.9 .5l.2 -1.1l-.8 -1l1.1 -.2l.8 -.8z"/>
+                            </svg>
+                        </div>
+                        <div class="badge-content">
+                            <h3>Рейтинг доверия</h3>
+                            <p class="rating-value"><span class="rating-number">+174</span></p>
+                            <p class="badge-subtitle">Проверенная компания с высоким рейтингом</p>
+                            <a href="https://checko.ru/company/amnis-1197847021811" target="_blank" class="badge-link">Подробнее на checko.ru →</a>
+                        </div>
+                    </div>
+                    <div class="trust-badge-item" data-tooltip="Разрешение на инженерные изыскания">
+                        <div class="badge-icon sro">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M12 14l2 2l4 -4" />
+                                <path d="M16.523 5.523c1.244 .402 2.184 1.343 2.586 2.586l.89 3.103l-1.25 .233c-.107 .02 -.215 .047 -.32 .083l-2.573 .886a7.5 7.5 0 0 1 -7.653 3.255l-2.815 -.702c-1.244 -.402 -2.184 -1.343 -2.586 -2.586l-.89 -3.103l1.25 -.233c.107 -.02 .215 -.047 .32 -.083l2.573 -.886a7.5 7.5 0 0 1 7.653 -3.255l2.815 .702Z" />
+                            </svg>
+                        </div>
+                        <div class="badge-content">
+                            <h3>Допуск СРО</h3>
+                            <p>И-037-007801658531-1692</p>
+                            <p class="badge-subtitle">Разрешение на инженерные изыскания</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator CTA Section -->
+        <section class="calculator-cta-section">
+            <div class="container">
+                <div class="calculator-cta-content">
+                    <div class="calculator-cta-text">
+                        <h2>Рассчитайте стоимость работ онлайн</h2>
+                        <p>Быстрый расчет стоимости геодезических работ за 60 секунд. Выберите тип работ, укажите параметры и получите предварительную оценку.</p>
+                        <ul class="calculator-features">
+                            <li>✓ 8 типов работ на выбор</li>
+                            <li>✓ Расчет за 60 секунд</li>
+                            <li>✓ Скидка 15% при заказе</li>
+                            <li>✓ Точный расчет на email</li>
+                        </ul>
+                    </div>
+                    <div class="calculator-cta-button">
+                        <a href="calculator.html" class="cta-button primary large">Открыть калькулятор</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Overview Section -->
+        <section id="services" class="services-overview-section">
+            <div class="container">
+                <h2>Все виды геодезических услуг, 3D сканирования и проектирования</h2>
+                <p class="section-subtitle">От фасадной съемки до сопровождения строительства, изысканий и проектирования демонтажа. Работаем по Санкт-Петербургу, Ленинградской области и остальным регионам России.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">524</div>
+                        <div class="stat-label">проекта за последние 3 года</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">9</div>
+                        <div class="stat-label">гарантий качества</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">7+</div>
+                        <div class="stat-label">лет опыта</div>
+                    </div>
+                </div>
+
+                <div class="service-categories-grid">
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/FaSAD.jpg" alt="Фасадная съемка" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Фасадная съемка</h3>
+                            <p class="category-subtitle">Фасадная съемка и архитектурные обмеры зданий</p>
+                            <ul class="category-services">
+                                <li>Архитектурные обмеры зданий</li>
+                                <li>Съемка фасадов тахеометром</li>
+                                <li>Лазерное сканирование фасадов зданий</li>
+                                <li>Обмер памятников архитектуры</li>
+                                <li>Геосъемка объектов культурного наследия</li>
+                                <li>Геосъемка зданий для реставрации и реконструкции</li>
+                                <li>Съемка для проектирования вентфасадов</li>
+                                <li>Геодезическая съемка коттеджей</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 10 руб./м²</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/LaserScan.jpg" alt="Лазерное сканирование местности" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Лазерное сканирование местности</h3>
+                            <p class="category-subtitle">Лазерное сканирование зданий, сооружений и территорий</p>
+                            <ul class="category-services">
+                                <li>Лазерное сканирование зданий и сооружений</li>
+                                <li>Лазерное сканирование помещений</li>
+                                <li>Наземное лазерное сканирование</li>
+                                <li>Определение объемов сыпучих материалов</li>
+                                <li>Лазерное сканирование промышленных предприятий</li>
+                                <li>Лазерное сканирование горных выработок</li>
+                                <li>Мобильное лазерное сканирование</li>
+                                <li>Облако точек E57, Laz/las</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 20 000 руб./га</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/iziskani.jpg" alt="Геодезические изыскания" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Геодезические изыскания</h3>
+                            <p class="category-subtitle">Инженерно-геодезические изыскания для строительства</p>
+                            <ul class="category-services">
+                                <li>Топографическая съемка</li>
+                                <li>Геологические изыскания</li>
+                                <li>Экологические изыскания</li>
+                                <li>Инженерно-геодезические изыскания</li>
+                                <li>Геодезическое сопровождение строительства</li>
+                                <li>Контрольно-испытательная съемка</li>
+                                <li>Разбивка осей здания на местности</li>
+                                <li>Мониторинг деформаций</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 45 000 руб./га</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/Topo.jpg" alt="Топографическая съемка" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Топографическая съемка</h3>
+                            <p class="category-subtitle">Топографическая съемка и инженерная геодезия</p>
+                            <ul class="category-services">
+                                <li>Топосъемка участка</li>
+                                <li>Ландшафтная съемка участка</li>
+                                <li>Подеревная топографическая съемка</li>
+                                <li>Тахеометрическая съемка</li>
+                                <li>Геодезическая съемка участка</li>
+                                <li>Геоподоснова</li>
+                                <li>Топосъемка инженерных коммуникаций</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 45 000 руб./га</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/Схема_расположения_на_земельном_участке.jpg" alt="Кадастровые работы" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Кадастровые работы</h3>
+                            <p class="category-subtitle">Кадастровые работы и межевание</p>
+                            <ul class="category-services">
+                                <li>Межевание земельных участков</li>
+                                <li>Постановка на кадастровый учет</li>
+                                <li>Технический план здания</li>
+                                <li>Вынос границ участка в натуру</li>
+                                <li>Раздел и объединение участков</li>
+                                <li>Уточнение границ земельного участка</li>
+                                <li>Исправление кадастровых ошибок</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 18 000 руб./участок</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="service-category-card">
+                        <div class="category-image">
+                            <img src="images/services/ДЕмонтаж.jpg" alt="Проектирование демонтажа зданий" style="width: 100%; height: 200px; object-fit: cover;" loading="lazy">
+                        </div>
+                        <div class="category-content">
+                            <h3>Проектирование демонтажа зданий</h3>
+                            <p class="category-subtitle">Разработка проектно-сметной документации по сносу и демонтажу объектов</p>
+                            <ul class="category-services">
+                                <li>Проект организации работ по сносу (демонтажу)</li>
+                                <li>Проектно-сметная документация на демонтаж</li>
+                                <li>Расчеты зон развала и опасных зон</li>
+                                <li>Оценка воздействия на инженерную инфраструктуру</li>
+                                <li>Методы защиты подземных коммуникаций</li>
+                                <li>Решения по вывозу и утилизации отходов</li>
+                                <li>Рекультивация и благоустройство территории</li>
+                                <li>Прохождение государственной экспертизы</li>
+                            </ul>
+                            <div class="category-footer">
+                                <span class="category-price">от 34 000 руб./объект</span>
+                                <a href="calculator.html" class="category-link">Рассчитать →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultation Banner -->
+        <section class="consultation-banner">
+            <div class="container">
+                <h2>Получите бесплатную консультацию инженера-геодезиста!</h2>
+                <button class="cta-button primary" id="consultationBtn">Заказать консультацию</button>
+            </div>
+        </section>
+
+        <!-- Company Advantages Section -->
+        <section id="about" class="company-advantages-section">
+            <div class="container">
+                <h2>О компании ООО «АМНИС»</h2>
+                <p class="section-subtitle">Оказываем услуги геодезистов с 2019 года. У нас работают сотрудники с опытом от 5 лет.</p>
+                
+                <div class="company-info-block">
+                    <p>ООО «АМНИС» — геодезическая компания, зарегистрированная 1 февраля 2019 года в Санкт-Петербурге. Основной вид деятельности — геодезическая деятельность. Генеральный директор — Галушко Дмитрий Александрович.</p>
+                    <p>Мы специализируемся на широком спектре геодезических услуг: лазерное сканирование местности, фасадная съемка, топографическая съемка, инженерно-геодезические изыскания, кадастровые работы, а также проектирование демонтажа зданий.</p>
+                    <p>Работаем по Санкт-Петербургу, Ленинградской области и всей России. Выезд на объект осуществляется в день обращения.</p>
+                </div>
+
+                <h3 class="departments-title">В нашей команде работают:</h3>
+                <div class="departments-list">
+                    <div class="department-item">Группа камеральной обработки геоинформации</div>
+                    <div class="department-item">Отдел инженерных изысканий</div>
+                    <div class="department-item">Бригада инженеров лазерного 3d-сканирования</div>
+                    <div class="department-item">Специалисты по фасадной съёмке и архитектурным обмерам зданий</div>
+                    <div class="department-item">Сотрудники по сопровождению строительства</div>
+                    <div class="department-item">Инженеры по землеустройству и кадастровым работам</div>
+                    <div class="department-item" style="border-left-color: #8b4513;">Специалисты по работе с объектами культурного наследия (лицензированы)</div>
+                </div>
+
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 30 L27 37 L40 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Работаем на поверенном оборудовании высокой точности</h3>
+                        <p>Все наши измерительные приборы имеют действующую поверку и сертификаты. Используем электронное и лазерное оборудование, которое определяет расстояния с точностью до ±1 мм на 1 км</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M30 10 L35 25 L50 25 L38 35 L43 50 L30 40 L17 50 L22 35 L10 25 L25 25 Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <h3>Предпочитаем лазерные SLAM сканеры</h3>
+                        <p>Они собирают топографические данные в 3 раза быстрее, чем человек. С лазерными сканерами мы получаем информацию в течение 1–2 часов</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="15" width="40" height="30" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="30" cy="30" r="8" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>Используем технологии лазерного сканирования</h3>
+                        <p>Аппарат выполняет 1 млн. измерений в секунду. На чертежах отображаются мельчайшие детали объекта – лепнина, деформации, трещины</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="team-section">
+            <div class="container">
+                <h2>Наша команда</h2>
+                <p class="section-subtitle">Профессиональные специалисты с многолетним опытом работы</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-member-photo">
+                            <img src="images/team/Галушко Дмитрий Александрович.png" alt="Генеральный директор Галушко Дмитрий Александрович" loading="lazy">
+                        </div>
+                        <h3>Галушко Дмитрий Александрович</h3>
+                        <p class="team-member-role">Генеральный директор</p>
+                        <p class="team-member-description">Опыт работы в геодезии более 15 лет. Специалист по лазерному сканированию и инженерным изысканиям.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-photo">
+                            <img src="images/team/Группа камеральной обработки.jpg" alt="Группа камеральной обработки" loading="lazy">
+                        </div>
+                        <h3>Группа камеральной обработки</h3>
+                        <p class="team-member-role">Инженеры-геодезисты</p>
+                        <p class="team-member-description">Обработка данных лазерного сканирования, создание 3D-моделей и чертежей. Опыт работы от 5 лет.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-photo">
+                            <img src="images/team/Бригада лазерного сканирования.jpg" alt="Бригада лазерного сканирования" loading="lazy">
+                        </div>
+                        <h3>Бригада лазерного 3D-сканирования</h3>
+                        <p class="team-member-role">Инженеры по сканированию</p>
+                        <p class="team-member-description">Выполнение полевых работ по лазерному сканированию зданий и сооружений. Опыт работы от 3 лет.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="team-member-photo">
+                            <img src="images/team/специалист по фасадной съемке.jpg" alt="Специалист по фасадной съёмке" loading="lazy">
+                        </div>
+                        <h3>Специалисты по фасадной съемке</h3>
+                        <p class="team-member-role">Инженеры-обмерщики</p>
+                        <p class="team-member-description">Фасадная съемка и архитектурные обмеры зданий. Работа с объектами культурного наследия.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guarantees Section -->
+        <section id="guarantees" class="guarantees-section">
+            <div class="container">
+                <h2>Нужны услуги геодезистов с гарантией?</h2>
+                <p class="section-subtitle">Обратитесь к нам:</p>
+                
+                <div class="guarantees-grid">
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">💳</div>
+                        </div>
+                        <h3>Оплата после выполнения</h3>
+                        <p>Возьмем итоговую оплату после выполнения заказа. Аванс от 0 до 40%. Проведем окончательный расчет после того, как подпишем акт приемки-передачи. Вы ничем не рискуете.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">👨‍💼</div>
+                        </div>
+                        <h3>Опытные специалисты</h3>
+                        <p>У нас не работают студенты и новички! Опыт полевых и камеральных работ всех геодезистов более 5 лет. Все специалисты имеют высшее образование, а некоторые и преподают в ВУЗах.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">📋</div>
+                        </div>
+                        <h3>Фиксированная цена</h3>
+                        <p>Мы не увеличиваем стоимость в процессе работы, она определяется до подписания договора.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">📞</div>
+                        </div>
+                        <h3>Персональный менеджер</h3>
+                        <p>За каждым объектом закрепляется ответственный руководитель, с которым Вы можете связаться в любое удобное для Вас время и уточнить ход производства работ.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">🎯</div>
+                        </div>
+                        <h3>Узкоспециализированные геодезисты</h3>
+                        <p>На ваш объект будут направлены работники имеющие опыт работ в нужном направлении более 3 лет.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">📚</div>
+                        </div>
+                        <h3>Соблюдение нормативов</h3>
+                        <p>Обеспечим соблюдение нормативных документов. Учитываем требования ФЗ, ГОСТ, СНИП, СП. Имеем допуски СРО, сертификаты, разрешения.</p>
+                    </div>
+                    <div class="guarantee-item">
+                        <div class="guarantee-icon">
+                            <div class="icon-placeholder">🏆</div>
+                        </div>
+                        <h3>Лучшие цены</h3>
+                        <p>Благодаря квалифицированным специалистам и современному лазерному оборудованию мы сокращаем сроки производства работ и предлагаем конкурентные цены.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2>Часто задаваемые вопросы</h2>
+                <p class="section-subtitle">Ответы на популярные вопросы о наших услугах</p>
+                
+                <!-- Schema.org разметка для FAQ -->
+                <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "Какова точность геодезических измерений?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Мы используем поверенное оборудование высокой точности, соответствующее требованиям ГОСТ Р 51774-2001 и ГОСТ 23543-88. Электронные тахеометры класса Та2 обеспечивают точность измерения углов до 2″ (секунд) по горизонтали и 3″ по вертикали. Точность измерения расстояний составляет до ±1 мм на 1 км при использовании тахеометров Trimble TS 635, Sokkia Set 550, Sokkia SX-105. Лазерные сканеры CHCNAV RS-10-32 обеспечивают инструментальную погрешность определения координат не более 15 мм для дистанций до 150 м (согласно ГОСТ Р 72225-2025). Спутниковые системы EFT M3 и EFT M4 обеспечивают высокую точность позиционирования. Все наши измерительные приборы имеют действующую поверку и сертификаты соответствия. Результаты измерений соответствуют требованиям ГОСТ Р 59562-2021 и СП 47.13330.2016 для различных масштабов съемки."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Какие сроки выполнения работ?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Сроки выполнения работ зависят от объема, сложности проекта и вида выполняемых работ. Топографическая съемка: мелкий объект (до 0,5-1 га) - подготовка 1-2 дня, полевые работы 2-5 дней, камеральная обработка 1-2 недели; средний объект (несколько га) - подготовка до недели, полевые работы 1-2 недели, камеральная обработка 2-3 недели; крупный объект - подготовка 1-2 недели, полевые работы 2-4 недели, камеральная обработка 3-6 недель. Фасадная съемка: простой фасад - полевые работы 1-2 дня, камеральная обработка 2-7 дней; средний фасад - полевые работы до недели, камеральная обработка 1-2 недели; сложный фасад (с декоративными элементами) - полевые работы 1-2 недели, камеральная обработка 2-4 недели. Лазерное сканирование: небольшой объект - полевые работы 1-2 дня, обработка облака точек 3-7 дней; средний объект - полевые работы до недели, обработка 1-2 недели; крупный объект - полевые работы 1-2 недели, обработка 2-4 недели. Факторы, влияющие на сроки: сложность геометрии объекта, масштаб и детализация, доступ к объекту, погодные условия, необходимость согласований. Точные сроки мы указываем в коммерческом предложении, которое готовим в течение 1 дня после обращения. Для срочных работ возможен выезд на объект в день обращения."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Какова стоимость геодезических работ?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Стоимость работ зависит от типа услуг, площади объекта, сложности задачи, масштаба съемки и необходимости согласований. Ориентировочные цены (2025 год): Фасадная съемка (2D, плоский чертеж) - от 15-30 руб./м² для простой геометрии; фасадная съемка с 3D-моделью - от 100-500 руб./м² в зависимости от сложности; лазерное сканирование фасадов - от 120 до 350 руб./м². Топографическая съемка: масштаб 1:500, незастроенная территория - от 8 000-15 000 руб./га; масштаб 1:500, застроенная территория - от 20 000-25 000 руб./га; для частных участков до 15 соток - от 10 000-25 000 руб. за весь участок; масштаб 1:200 или 1:100 (ландшафтный дизайн) - от 200-700 руб./сотка. Лазерное сканирование: сканирование фасадов/памятников - от 120-350 руб./м²; сканирование промышленных объектов + 3D-моделирование - от 150 до 400 руб./м²; создание облака точек после сканирования - от 100-200 руб./м². Геодезические изыскания - от 45 000 руб./га. Кадастровые работы - от 18 000 руб./участок. Факторы, влияющие на стоимость: площадь объекта, сложность геометрии, наличие растительности и подземных коммуникаций, уровень детализации, необходимость согласований, удаленность объекта и логистика, срочность выполнения. Вы можете рассчитать предварительную стоимость с помощью нашего онлайн-калькулятора или оставить заявку для получения коммерческого предложения в течение 30 минут. Мы предоставляем фиксированную цену в договоре без скрытых доплат."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Работаете ли вы с объектами культурного наследия?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Да, мы имеем лицензию Министерства культуры Российской Федерации на деятельность по сохранению объектов культурного наследия № Л040-00103-00/01872914. Выполняем геодезические работы на памятниках архитектуры и исторических зданиях. Проводим обмерные и инженерно-геодезические работы в соответствии с ГОСТ Р 56905-2016. Работаем с объектами культурного наследия с соблюдением всех требований охраны (ФЗ-73 от 25.06.2002). Обеспечиваем геодезическую привязку элементов к существующим пунктам геодезической сети. Создаем исполнительную геометрическую документацию для контроля и отчетности. Виды работ на объектах культурного наследия: топографическая и гидрографическая съемки, съемка ландшафтной растительности, геодезическая привязка элементов исследований объекта, геодезическое сопровождение реставрационных работ, исполнительная геометрическая документация, обмерные работы для реставрационных проектов. Все работы выполняются с использованием официально признанных систем координат и высот, с обеспечением геодезической привязки к существующим пунктам опорной геодезической сети."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Какие гарантии вы предоставляете?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Мы предоставляем 9 гарантий качества, все из которых прописаны в договоре: 1) Штраф за просрочку - выплачиваем от 500 рублей за каждый день просрочки, сумма штрафа составляет 0,5%/день от стоимости работ; 2) Оплата после выполнения - берем итоговую оплату после выполнения заказа, аванс от 0 до 40%, окончательный расчет после подписания акта приемки-передачи; 3) Фиксированная цена - стоимость работ фиксируется в договоре и не изменяется в процессе выполнения; 4) Персональный менеджер - за каждым проектом закрепляется персональный менеджер для оперативного решения вопросов; 5) Гарантия возврата денег - вернем деньги, если вас не устроит качество, если докажете, что геодезические работы проведены с нарушениями - получите потраченные средства обратно (прописано в договоре п.4.3); 6) Гарантия качества - обязуемся устранить дефекты в определенный срок за свой счет, если работа не соответствует договору или нормативным требованиям; 7) Ответственность за оборудование - используем только поверенное оборудование с действующими сертификатами; 8) Соответствие нормативным требованиям - все работы выполняются в соответствии с ГОСТ, СП и другими нормативными документами; 9) Гарантийное удержание - предусмотрено удержание части суммы на случай выявления недостатков в течение гарантийного срока. Все гарантии имеют юридическую силу и защищают интересы заказчика согласно Гражданскому кодексу РФ."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "В каких регионах вы работаете?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Мы работаем по Санкт-Петербургу, Ленинградской области и всей России. Выезд на объект осуществляется в день обращения. Работаем во всех регионах Российской Федерации. За 3 года работы (с 2019 года) мы выполнили 524 проекта по всей стране. Имеем опыт работы в различных климатических зонах и условиях. География выполненных проектов включает: Санкт-Петербург и Ленинградская область (основной регион работы), Москва и Московская область, Республика Татарстан, Новосибирская, Свердловская, Челябинская области, Краснодарский, Красноярский края, и другие регионы России. Для удаленных объектов возможна организация выезда бригады с оборудованием. Стоимость выезда рассчитывается индивидуально в зависимости от удаленности. Возможна работа в сложных климатических условиях. Мы готовы выполнить геодезические работы в любом регионе России."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Какое оборудование вы используете?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Мы используем профессиональное геодезическое оборудование ведущих мировых производителей, все приборы имеют действующую поверку и сертификаты соответствия. Электронные тахеометры: Trimble TS 635 - угловая точность 1″-5″, дальность измерений до 5 000 м с призмой, точность EDM 2 мм + 2 ppm; Sokkia Set 550 - угловая точность 1″-5″, дальность до 6 000 м с призмой, точность измерения расстояний 2 мм + 2 ppm; Sokkia SX-105 - высокоточный тахеометр с угловой точностью до 1″, дальность измерений до 5 000 м. Лазерные сканеры: CHCNAV RS-10-32 - наземный лазерный сканер с инструментальной погрешностью не более 15 мм для дистанций до 150 м (соответствует ГОСТ Р 72225-2025), скорость сканирования до 320 000 точек/сек, радиус действия до 300 м. Спутниковые системы: EFT M3 - GNSS-приемник для высокоточных геодезических измерений; EFT M4 - современная спутниковая система с поддержкой всех основных навигационных систем (GPS, GLONASS, BeiDou, Galileo). Все тахеометры имеют режим работы без отражателя (reflectorless) для измерения до 500-800 м. Лазерные сканеры обеспечивают создание плотных облаков точек для 3D-моделирования. Спутниковые системы обеспечивают высокую точность позиционирования в режиме RTK. Все оборудование проходит регулярную поверку в аккредитованных метрологических центрах. Имеем действующие сертификаты поверки на все измерительные приборы. Оборудование соответствует требованиям ГОСТ Р 51774-2001, ГОСТ 23543-88 и другим нормативным документам."
+                            }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Как происходит оплата?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Мы предлагаем гибкие условия оплаты, которые прописываются в договоре и защищают интересы заказчика. Основные схемы оплаты: 1) Оплата после выполнения (рекомендуется) - итоговая оплата производится после выполнения всех работ, аванс от 0 до 40% (по желанию заказчика), окончательный расчет после подписания акта приемки-передачи работ, вы ничем не рискуете - оплачиваете только за выполненную и принятую работу; 2) Поэтапная оплата (рассрочка) - выплаты делятся на части, связанные с выполнением этапов работ, каждый этап принимается по отдельному акту приемки; 3) Авансовая оплата - возможна предоплата части суммы (обычно 30-40%) для начала работ, все условия возврата аванса прописываются в договоре. Порядок расчетов: оплата производится на расчетный счет компании, срок оплаты в течение 5 календарных дней после подписания акта приемки-передачи, возможна оплата по безналичному расчету, банковским переводом, для юридических лиц работаем по договору с НДС. Документы для оплаты: договор на выполнение работ, акт приемки-передачи выполненных работ (форма КС-2 или по форме заказчика), счет на оплату, все необходимые документы предоставляются в электронном виде. Гарантии: фиксированная цена в договоре без скрытых доплат, возможность отказаться от договора и вернуть предоплату при невыполнении обязательств, все условия оплаты соответствуют нормам Гражданского кодекса РФ."
+                            }
+                        }
+                    ]
+                }
+                </script>
+                
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Какова точность геодезических измерений?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Мы используем поверенное оборудование высокой точности, соответствующее требованиям ГОСТ Р 51774-2001 и ГОСТ 23543-88.</p>
+                            <p><strong>Точность измерений:</strong></p>
+                            <ul>
+                                <li>Электронные тахеометры класса Та2 обеспечивают точность измерения углов до 2″ (секунд) по горизонтали и 3″ по вертикали</li>
+                                <li>Точность измерения расстояний составляет до ±1 мм на 1 км при использовании тахеометров Trimble TS 635, Sokkia Set 550, Sokkia SX-105</li>
+                                <li>Лазерные сканеры CHCNAV RS-10-32 обеспечивают инструментальную погрешность определения координат не более 15 мм для дистанций до 150 м (согласно ГОСТ Р 72225-2025)</li>
+                                <li>Спутниковые системы EFT M3 и EFT M4 обеспечивают высокую точность позиционирования</li>
+                            </ul>
+                            <p>Все наши измерительные приборы имеют действующую поверку и сертификаты соответствия. Результаты измерений соответствуют требованиям ГОСТ Р 59562-2021 и СП 47.13330.2016 для различных масштабов съемки.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Какие сроки выполнения работ?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Сроки выполнения работ зависят от объема, сложности проекта и вида выполняемых работ.</p>
+                            <p><strong>Ориентировочные сроки:</strong></p>
+                            <p><strong>Топографическая съемка:</strong></p>
+                            <ul>
+                                <li>Мелкий объект (до 0,5-1 га): подготовка 1-2 дня, полевые работы 2-5 дней, камеральная обработка 1-2 недели</li>
+                                <li>Средний объект (несколько га): подготовка до недели, полевые работы 1-2 недели, камеральная обработка 2-3 недели</li>
+                                <li>Крупный объект: подготовка 1-2 недели, полевые работы 2-4 недели, камеральная обработка 3-6 недель</li>
+                            </ul>
+                            <p><strong>Фасадная съемка:</strong></p>
+                            <ul>
+                                <li>Простой фасад: полевые работы 1-2 дня, камеральная обработка 2-7 дней</li>
+                                <li>Средний фасад: полевые работы до недели, камеральная обработка 1-2 недели</li>
+                                <li>Сложный фасад (с декоративными элементами): полевые работы 1-2 недели, камеральная обработка 2-4 недели</li>
+                            </ul>
+                            <p><strong>Лазерное сканирование:</strong></p>
+                            <ul>
+                                <li>Небольшой объект: полевые работы 1-2 дня, обработка облака точек 3-7 дней</li>
+                                <li>Средний объект: полевые работы до недели, обработка 1-2 недели</li>
+                                <li>Крупный объект: полевые работы 1-2 недели, обработка 2-4 недели</li>
+                            </ul>
+                            <p><strong>Факторы, влияющие на сроки:</strong></p>
+                            <ul>
+                                <li>Сложность геометрии объекта (декоративные элементы, исторические здания)</li>
+                                <li>Масштаб и детализация (1:500 требует больше времени, чем 1:1000)</li>
+                                <li>Доступ к объекту (необходимость альпинистов, спецтехники)</li>
+                                <li>Погодные условия (зима, дождь могут замедлить работы)</li>
+                                <li>Необходимость согласований с эксплуатирующими организациями</li>
+                            </ul>
+                            <p>Точные сроки мы указываем в коммерческом предложении, которое готовим в течение 1 дня после обращения. Для срочных работ возможен выезд на объект в день обращения.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Какова стоимость геодезических работ?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Стоимость работ зависит от типа услуг, площади объекта, сложности задачи, масштаба съемки и необходимости согласований.</p>
+                            <p><strong>Ориентировочные цены (2025 год):</strong></p>
+                            <p><strong>Фасадная съемка:</strong></p>
+                            <ul>
+                                <li>Фасадная съемка (2D, плоский чертеж): от 15-30 руб./м² для простой геометрии</li>
+                                <li>Фасадная съемка с 3D-моделью: от 100-500 руб./м² в зависимости от сложности</li>
+                                <li>Лазерное сканирование фасадов: от 120 до 350 руб./м²</li>
+                            </ul>
+                            <p><strong>Топографическая съемка:</strong></p>
+                            <ul>
+                                <li>Масштаб 1:500, незастроенная территория: от 8 000-15 000 руб./га</li>
+                                <li>Масштаб 1:500, застроенная территория: от 20 000-25 000 руб./га</li>
+                                <li>Для частных участков до 15 соток: от 10 000-25 000 руб. за весь участок</li>
+                                <li>Масштаб 1:200 или 1:100 (ландшафтный дизайн): от 200-700 руб./сотка</li>
+                            </ul>
+                            <p><strong>Лазерное сканирование:</strong></p>
+                            <ul>
+                                <li>Сканирование фасадов/памятников: от 120-350 руб./м²</li>
+                                <li>Сканирование промышленных объектов + 3D-моделирование: от 150 до 400 руб./м²</li>
+                                <li>Создание облака точек после сканирования: от 100-200 руб./м²</li>
+                            </ul>
+                            <p><strong>Геодезические изыскания:</strong></p>
+                            <ul>
+                                <li>От 45 000 руб./га в зависимости от масштаба и сложности</li>
+                            </ul>
+                            <p><strong>Кадастровые работы:</strong></p>
+                            <ul>
+                                <li>От 18 000 руб./участок</li>
+                            </ul>
+                            <p><strong>Факторы, влияющие на стоимость:</strong></p>
+                            <ul>
+                                <li>Площадь объекта (чем больше — тем ниже ставка за единицу)</li>
+                                <li>Сложность геометрии (декоративные элементы, пересеченный рельеф)</li>
+                                <li>Наличие растительности, подземных коммуникаций</li>
+                                <li>Уровень детализации (основные элементы или богатый декор)</li>
+                                <li>Необходимость согласований</li>
+                                <li>Удаленность объекта и логистика</li>
+                                <li>Срочность выполнения</li>
+                            </ul>
+                            <p>Вы можете рассчитать предварительную стоимость с помощью нашего онлайн-калькулятора или оставить заявку для получения коммерческого предложения в течение 30 минут. Мы предоставляем фиксированную цену в договоре без скрытых доплат.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Работаете ли вы с объектами культурного наследия?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Да, мы имеем лицензию Министерства культуры Российской Федерации на деятельность по сохранению объектов культурного наследия <strong>№ Л040-00103-00/01872914</strong>.</p>
+                            <p><strong>Наши возможности:</strong></p>
+                            <ul>
+                                <li>Выполняем геодезические работы на памятниках архитектуры и исторических зданиях</li>
+                                <li>Проводим обмерные и инженерно-геодезические работы в соответствии с ГОСТ Р 56905-2016</li>
+                                <li>Работаем с объектами культурного наследия с соблюдением всех требований охраны (ФЗ-73 от 25.06.2002)</li>
+                                <li>Обеспечиваем геодезическую привязку элементов к существующим пунктам геодезической сети</li>
+                                <li>Создаем исполнительную геометрическую документацию для контроля и отчетности</li>
+                            </ul>
+                            <p><strong>Виды работ на объектах культурного наследия:</strong></p>
+                            <ul>
+                                <li>Топографическая и гидрографическая съемки</li>
+                                <li>Съемка ландшафтной растительности</li>
+                                <li>Геодезическая привязка элементов исследований объекта</li>
+                                <li>Геодезическое сопровождение реставрационных работ</li>
+                                <li>Исполнительная геометрическая документация</li>
+                                <li>Обмерные работы для реставрационных проектов</li>
+                            </ul>
+                            <p>Все работы выполняются с использованием официально признанных систем координат и высот, с обеспечением геодезической привязки к существующим пунктам опорной геодезической сети.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Какие гарантии вы предоставляете?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Мы предоставляем 9 гарантий качества, все из которых прописаны в договоре:</p>
+                            <p><strong>Основные гарантии:</strong></p>
+                            <ol>
+                                <li><strong>Штраф за просрочку</strong> — выплачиваем от 500 рублей за каждый день просрочки. Прописываем данное условие в договоре. Сумма штрафа составляет 0,5%/день от стоимости работ.</li>
+                                <li><strong>Оплата после выполнения</strong> — берем итоговую оплату после выполнения заказа. Аванс от 0 до 40%. Окончательный расчет после подписания акта приемки-передачи.</li>
+                                <li><strong>Фиксированная цена</strong> — стоимость работ фиксируется в договоре и не изменяется в процессе выполнения.</li>
+                                <li><strong>Персональный менеджер</strong> — за каждым проектом закрепляется персональный менеджер для оперативного решения вопросов.</li>
+                                <li><strong>Гарантия возврата денег</strong> — вернем деньги, если вас не устроит качество. Если докажете, что геодезические работы проведены с нарушениями — получите потраченные средства обратно (прописано в договоре п.4.3).</li>
+                                <li><strong>Гарантия качества</strong> — обязуемся устранить дефекты в определенный срок за свой счет, если работа не соответствует договору или нормативным требованиям.</li>
+                                <li><strong>Ответственность за оборудование</strong> — используем только поверенное оборудование с действующими сертификатами.</li>
+                                <li><strong>Соответствие нормативным требованиям</strong> — все работы выполняются в соответствии с ГОСТ, СП и другими нормативными документами.</li>
+                                <li><strong>Гарантийное удержание</strong> — предусмотрено удержание части суммы на случай выявления недостатков в течение гарантийного срока.</li>
+                            </ol>
+                            <p>Все гарантии имеют юридическую силу и защищают интересы заказчика согласно Гражданскому кодексу РФ.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>В каких регионах вы работаете?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Мы работаем по Санкт-Петербургу, Ленинградской области и всей России.</p>
+                            <p><strong>Наши возможности:</strong></p>
+                            <ul>
+                                <li>Выезд на объект осуществляется в день обращения</li>
+                                <li>Работаем во всех регионах Российской Федерации</li>
+                                <li>За 3 года работы (с 2019 года) мы выполнили 524 проекта по всей стране</li>
+                                <li>Имеем опыт работы в различных климатических зонах и условиях</li>
+                            </ul>
+                            <p><strong>География выполненных проектов включает:</strong></p>
+                            <ul>
+                                <li>Санкт-Петербург и Ленинградская область (основной регион работы)</li>
+                                <li>Москва и Московская область</li>
+                                <li>Республика Татарстан</li>
+                                <li>Новосибирская, Свердловская, Челябинская области</li>
+                                <li>Краснодарский, Красноярский края</li>
+                                <li>И другие регионы России</li>
+                            </ul>
+                            <p><strong>Логистика:</strong></p>
+                            <ul>
+                                <li>Для удаленных объектов возможна организация выезда бригады с оборудованием</li>
+                                <li>Стоимость выезда рассчитывается индивидуально в зависимости от удаленности</li>
+                                <li>Возможна работа в сложных климатических условиях</li>
+                            </ul>
+                            <p>Мы готовы выполнить геодезические работы в любом регионе России. Свяжитесь с нами для уточнения условий работы в вашем регионе.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Какое оборудование вы используете?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Мы используем профессиональное геодезическое оборудование ведущих мировых производителей, все приборы имеют действующую поверку и сертификаты соответствия.</p>
+                            <p><strong>Электронные тахеометры:</strong></p>
+                            <ul>
+                                <li><strong>Trimble TS 635</strong> — угловая точность 1″-5″, дальность измерений до 5 000 м с призмой, точность EDM 2 мм + 2 ppm</li>
+                                <li><strong>Sokkia Set 550</strong> — угловая точность 1″-5″, дальность до 6 000 м с призмой, точность измерения расстояний 2 мм + 2 ppm</li>
+                                <li><strong>Sokkia SX-105</strong> — высокоточный тахеометр с угловой точностью до 1″, дальность измерений до 5 000 м</li>
+                            </ul>
+                            <p><strong>Лазерные сканеры:</strong></p>
+                            <ul>
+                                <li><strong>CHCNAV RS-10-32</strong> — наземный лазерный сканер с инструментальной погрешностью не более 15 мм для дистанций до 150 м (соответствует ГОСТ Р 72225-2025), скорость сканирования до 320 000 точек/сек, радиус действия до 300 м</li>
+                            </ul>
+                            <p><strong>Спутниковые системы:</strong></p>
+                            <ul>
+                                <li><strong>EFT M3</strong> — GNSS-приемник для высокоточных геодезических измерений</li>
+                                <li><strong>EFT M4</strong> — современная спутниковая система с поддержкой всех основных навигационных систем (GPS, GLONASS, BeiDou, Galileo)</li>
+                            </ul>
+                            <p><strong>Характеристики оборудования:</strong></p>
+                            <ul>
+                                <li>Все тахеометры имеют режим работы без отражателя (reflectorless) для измерения до 500-800 м</li>
+                                <li>Лазерные сканеры обеспечивают создание плотных облаков точек для 3D-моделирования</li>
+                                <li>Спутниковые системы обеспечивают высокую точность позиционирования в режиме RTK</li>
+                            </ul>
+                            <p><strong>Поверка и сертификация:</strong></p>
+                            <ul>
+                                <li>Все оборудование проходит регулярную поверку в аккредитованных метрологических центрах</li>
+                                <li>Имеем действующие сертификаты поверки на все измерительные приборы</li>
+                                <li>Оборудование соответствует требованиям ГОСТ Р 51774-2001, ГОСТ 23543-88 и другим нормативным документам</li>
+                            </ul>
+                            <p>Использование современного профессионального оборудования позволяет нам гарантировать высокую точность измерений и соответствие результатов всем нормативным требованиям.</p>
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            <h3>Как происходит оплата?</h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>Мы предлагаем гибкие условия оплаты, которые прописываются в договоре и защищают интересы заказчика.</p>
+                            <p><strong>Основные схемы оплаты:</strong></p>
+                            <p><strong>1. Оплата после выполнения (рекомендуется):</strong></p>
+                            <ul>
+                                <li>Итоговая оплата производится после выполнения всех работ</li>
+                                <li>Аванс от 0 до 40% (по желанию заказчика)</li>
+                                <li>Окончательный расчет после подписания акта приемки-передачи работ</li>
+                                <li>Вы ничем не рискуете — оплачиваете только за выполненную и принятую работу</li>
+                            </ul>
+                            <p><strong>2. Поэтапная оплата (рассрочка):</strong></p>
+                            <ul>
+                                <li>Выплаты делятся на части, связанные с выполнением этапов работ</li>
+                                <li>Каждый этап принимается по отдельному акту приемки</li>
+                                <li>Это позволяет контролировать ход выполнения и снижает финансовые риски</li>
+                            </ul>
+                            <p><strong>3. Авансовая оплата:</strong></p>
+                            <ul>
+                                <li>Возможна предоплата части суммы (обычно 30-40%) для начала работ</li>
+                                <li>Остальная сумма выплачивается по мере выполнения или после завершения</li>
+                                <li>Все условия возврата аванса прописываются в договоре</li>
+                            </ul>
+                            <p><strong>Порядок расчетов:</strong></p>
+                            <ul>
+                                <li>Оплата производится на расчетный счет компании</li>
+                                <li>Срок оплаты: в течение 5 календарных дней после подписания акта приемки-передачи</li>
+                                <li>Возможна оплата по безналичному расчету, банковским переводом</li>
+                                <li>Для юридических лиц работаем по договору с НДС</li>
+                            </ul>
+                            <p><strong>Документы для оплаты:</strong></p>
+                            <ul>
+                                <li>Договор на выполнение работ</li>
+                                <li>Акт приемки-передачи выполненных работ (форма КС-2 или по форме заказчика)</li>
+                                <li>Счет на оплату</li>
+                                <li>Все необходимые документы предоставляются в электронном виде</li>
+                            </ul>
+                            <p><strong>Гарантии:</strong></p>
+                            <ul>
+                                <li>Фиксированная цена в договоре — без скрытых доплат</li>
+                                <li>Возможность отказаться от договора и вернуть предоплату при невыполнении обязательств</li>
+                                <li>Все условия оплаты соответствуют нормам Гражданского кодекса РФ</li>
+                            </ul>
+                            <p>Мы готовы обсудить удобную для вас схему оплаты при заключении договора.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Gallery Section -->
+        <section id="video-gallery" class="video-gallery-section">
+            <div class="container">
+                <h2>Видео о нашей работе</h2>
+                <p class="section-subtitle">Посмотрите, как мы выполняем лазерное сканирование объектов</p>
+                
+                <div class="video-gallery-grid">
+                    <div class="video-item" tabindex="0" role="button">
+                        <div class="video-thumbnail">
+                            <img src="https://img.youtube.com/vi/ADGT_9Cpuqs/hqdefault.jpg" alt="Лазерный сканер CHCNAV RS-10-32, видео о работе" loading="lazy">
+                            <div class="video-play-button">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="white">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3>Лазерное сканирование в действии</h3>
+                        <p>Как мы выполняем лазерное сканирование объектов</p>
+                        <p class="video-text-description">В ролике показана работа с лазерным сканером CHCNAV RS-10-32: выезд на объект, настройка оборудования, процесс сканирования фасадов и территорий. Видео демонстрирует этапы полевых работ и получение облака точек для последующей камеральной обработки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Modal -->
+        <div id="videoModal" class="video-modal">
+            <div class="video-modal-content">
+                <span class="video-modal-close">&times;</span>
+                <div class="video-player" id="videoPlayer">
+                    <!-- Видео будет вставлено через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Preview Section -->
+        <section id="portfolio" class="portfolio-preview-section">
+            <div class="container">
+                <h2>Примеры наших работ</h2>
+                
+                <div class="portfolio-grid" id="portfolioPreviewGrid">
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=1'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-1.jpg.jpg" alt="Технический паспорт и технический план" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Технический+паспорт'">
+                        </div>
+                        <h4>Технический паспорт и технический план линейного объекта благоустройства</h4>
+                        <p>Подготовка технического паспорта и технического плана линейного объекта благоустройства</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> Санкт-Петербург</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> АДМИНИСТРАЦИЯ ПЕТРОДВОРЦОВОГО РАЙОНА САНКТ-ПЕТЕРБУРГА</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://zakupki.mos.ru" target="_blank" rel="noopener noreferrer">zakupki.mos.ru</a>, 
+                            <a href="https://estore.gz-spb.ru" target="_blank" rel="noopener noreferrer">estore.gz-spb.ru</a>
+                        </div>
+                    </article>
+                    
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=2'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-2.jpg.jpg" alt="Изыскательные работы" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Изыскательные+работы'">
+                        </div>
+                        <h4>Изыскательные работы в Невском районе</h4>
+                        <p>Выполнение инженерно-геодезических изысканий</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> Санкт-Петербург, Невский район</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> МА ВМО СПБ МО № 54</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://sberbank-ast.ru" target="_blank" rel="noopener noreferrer">sberbank-ast.ru</a>, 
+                            <a href="https://zakupki.gov.ru" target="_blank" rel="noopener noreferrer">zakupki.gov.ru</a>
+                        </div>
+                    </article>
+                    
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=3'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-3.jpg.jpg" alt="Кадастровые работы" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Кадастровые+работы'">
+                        </div>
+                        <h4>Кадастровые работы в г. Ивангород</h4>
+                        <p>Выполнение кадастровых работ</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> г. Ивангород</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> ФГКУ РОСГРАНСТРОЙ</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://rts-tender.ru" target="_blank" rel="noopener noreferrer">rts-tender.ru</a>, 
+                            <a href="https://zakupki.gov.ru" target="_blank" rel="noopener noreferrer">zakupki.gov.ru</a>
+                        </div>
+                    </article>
+                    
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=4'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-4.jpg.jpg" alt="Комплексные кадастровые работы" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Комплексные+кадастровые'">
+                        </div>
+                        <h4>Комплексные кадастровые работы в Ломоносовском районе</h4>
+                        <p>Выполнение комплексных кадастровых работ</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> Ломоносовский район; г. Ломоносов</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> КОМИТЕТ ПО УПРАВЛЕНИЮ МУНИЦИПАЛЬНЫМ ИМУЩЕСТВОМ</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://44.fabrikant.ru" target="_blank" rel="noopener noreferrer">44.fabrikant.ru</a>, 
+                            <a href="https://zakupki.gov.ru" target="_blank" rel="noopener noreferrer">zakupki.gov.ru</a>
+                        </div>
+                    </article>
+                    
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=5'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-5.jpg.jpg" alt="Геотехнический мониторинг" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Геотехнический+мониторинг'">
+                        </div>
+                        <h4>Геотехнический мониторинг на ул. Розенштейна</h4>
+                        <p>Геотехнический мониторинг объекта</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> Санкт-Петербург, ул. Розенштейна, д. 39</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> АДМИРАЛТЕЙСКОЕ РЖА</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://rts-tender.ru" target="_blank" rel="noopener noreferrer">rts-tender.ru</a>, 
+                            <a href="https://zakupki.gov.ru" target="_blank" rel="noopener noreferrer">zakupki.gov.ru</a>
+                        </div>
+                    </article>
+                    
+                    <article class="portfolio-item" tabindex="0" role="button" onclick="window.location.href='case-study.html?id=6'" style="cursor: pointer;">
+                        <div class="portfolio-image">
+                            <img src="images/portfolio/project-6.jpg.jpg" alt="Подготовка зон с особыми условиями" style="width: 100%; height: 300px; object-fit: cover;" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/2c5aa0/ffffff?text=Зоны+с+особыми+условиями'">
+                        </div>
+                        <h4>Подготовка зон с особыми условиями использования в г. Гатчина</h4>
+                        <p>Подготовка зон с особыми условиями использования территории</p>
+                        <p class="portfolio-location"><strong>Местоположение:</strong> г. Гатчина, Ленинградская область</p>
+                        <p class="portfolio-client"><strong>Клиент:</strong> МУП "ГОРОДСКАЯ ЭЛЕКТРОСЕТЬ" Г.ГАТЧИНА</p>
+                        <div class="portfolio-tender-links" onclick="event.stopPropagation()">
+                            <strong>Ссылки на закупки:</strong>
+                            <a href="https://zakupki.gov.ru" target="_blank" rel="noopener noreferrer">zakupki.gov.ru</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="view-all-button">
+                    <a href="#portfolio" class="cta-button secondary">Все работы</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process-section">
+            <div class="container">
+                <h2>Специалисты нашей геодезической компании выполнят заказ за 1–10 дней:</h2>
+                
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Оставьте заявку на сайте.</h3>
+                            <p>Удобнее описать задачу устно? Звоните по тел. +7 (921) 625–34–41</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Бесплатно проконсультируем.</h3>
+                            <p>При необходимости приедем на объект</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>В течение 1 дня рассчитаем смету</h3>
+                            <p>по СБЦ или подготовим коммерческое предложение</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Заключим договор и согласуем сроки.</h3>
+                            <p>Пропишем гарантии. Вам нужно внести от 0 до 40% предоплаты</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Мы сразу же приступим к выполнению полевых и камеральных работ</h3>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Через 1–10 дней сдадим отчёты, чертежи и закрепленные в натуре знаки</h3>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <h3>После проверки Вами материалов - подпишем акт выполненных работ и выставим счет на остаток</h3>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">8</div>
+                        <div class="step-content">
+                            <h3>Обращайтесь, если снова понадобятся Услуги геодезистов – сделаем скидку 10 %</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-cta">
+                    <h2>Бесплатный расчет стоимости геодезических работ</h2>
+                    <p>Коммерческое предложение через 30 минут</p>
+                    <button class="cta-button primary" id="processCtaBtn">Рассчитать стоимость</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipment Section -->
+        <section id="equipment" class="equipment-section">
+            <div class="container">
+                <h2>Выполняем геодезические работы от 1 дня, используя профессиональное оборудование:</h2>
+                
+                <div class="equipment-categories">
+                    <div class="equipment-category">
+                        <h3>Электронные тахеометры</h3>
+                        <ul>
+                            <li>Trimble TS 635</li>
+                            <li>Sokkia Set 550</li>
+                            <li>Sokkia SX-105</li>
+                        </ul>
+                    </div>
+                    <div class="equipment-category">
+                        <h3>Лазерные сканеры</h3>
+                        <ul>
+                            <li>CHCNAV RS-10-32</li>
+                        </ul>
+                    </div>
+                    <div class="equipment-category">
+                        <h3>Спутниковые системы</h3>
+                        <ul>
+                            <li>EFT M3</li>
+                            <li>EFT M4</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Map Section -->
+        <section id="project-map" class="project-map-section">
+            <div class="container">
+                <h2>524 проекта по России за 3 года</h2>
+                <p class="section-subtitle">Интерактивная карта выполненных проектов</p>
+                
+                <div class="projects-stats">
+                    <div class="stat-badge">
+                        <span class="stat-number" id="visibleProjects">120</span>
+                        <span class="stat-text">проектов на карте</span>
+                    </div>
+                    <div class="map-controls">
+                        <button class="btn-refresh-map" id="refreshMapBtn" title="Обновить данные с карты">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.64A9 9 0 0 0 20.49 15"/>
+                            </svg>
+                            Обновить карту
+                        </button>
+                        <a href="add-projects.html" class="btn-edit-coords" title="Редактировать координаты">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            Редактировать координаты
+                        </a>
+                    </div>
+                </div>
+
+                <div id="projectsMap" class="projects-map-container">
+                    <div class="map-status map-status-loading">Загрузка карты...</div>
+                    <iframe
+                        title="Карта проектов (fallback)"
+                        style="width:100%; height:100%; border:0; border-radius:10px;"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=29.9%2C59.7%2C30.7%2C60.1&amp;layer=mapnik">
+                    </iframe>
+                </div>
+                <p class="map-text-description">На карте отмечено 524 выполненных проекта по геодезическим работам и лазерному сканированию в Санкт-Петербурге, Ленинградской области и других регионах России (2019–2025). География: от Калининграда до Дальнего Востока. Масштаб работ — от топосъёмки участков до комплексных изысканий и обмеров объектов культурного наследия.</p>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="contacts" class="map-section">
+            <div class="container">
+                <h2>Наш офис в Санкт-Петербурге</h2>
+                <p class="map-address">196084, г. Санкт-Петербург, Митрофаньевское шоссе, дом 27, литер А, офис 10/6</p>
+                <p class="map-directions">Схема проезда: от метро «Московские ворота» 15 минут пешком или 5 минут на автобусе №13 до остановки «Митрофаньевское шоссе»</p>
+                <div id="map" class="map-container"></div>
+            </div>
+        </section>
+
+        <!-- Request Form Section -->
+        <section id="request-form" class="request-form-section">
+            <div class="container">
+                <div class="form-wrapper">
+                    <h2>Получить расчет стоимости</h2>
+                    <p class="form-subtitle">Оставьте заявку и наш специалист рассчитает стоимость работ в течение 30 минут</p>
+                    
+                    <form class="request-form" id="requestForm" action="telegram.php" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="form_type" value="calc_request">
+                        <!-- Honeypot поле для защиты от спама (скрыто от пользователей) -->
+                        <input type="text" name="website" style="display:none !important; visibility:hidden; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ваше имя</label>
+                                <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="example@yandex.ru" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Выберите услугу</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Выберите услугу</option>
+                                    <option value="facade-surveying">Фасадная съемка</option>
+                                    <option value="laser-scanning">Лазерное сканирование местности</option>
+                                    <option value="topographic-surveying">Топографическая съемка</option>
+                                    <option value="geodetic-surveying">Геодезические изыскания</option>
+                                    <option value="cadastral-work">Кадастровые работы</option>
+                                    <option value="demolition-design">Проектирование демонтажа зданий</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="area">Площадь объекта (м²) или длина трассы (м)</label>
+                                <input type="number" id="area" name="area" placeholder="Укажите площадь или длину">
+                            </div>
+                            <div class="form-group">
+                                <label for="deadline">Желаемые сроки выполнения</label>
+                                <input type="date" id="deadline" name="deadline" aria-describedby="deadline-hint">
+                                <span id="deadline-hint" class="form-field-hint">Укажите дату, когда нужны результаты работ</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Дополнительная информация</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Опишите задачу подробнее"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget">Бюджет проекта (руб.)</label>
+                                <input type="number" id="budget" name="budget" placeholder="Укажите примерный бюджет">
+                            </div>
+                            <div class="form-group">
+                                <label for="source">Откуда вы узнали о нас?</label>
+                                <select id="source" name="source">
+                                    <option value="">Выберите источник</option>
+                                    <option value="search">Поисковые системы (Google, Yandex)</option>
+                                    <option value="social">Социальные сети</option>
+                                    <option value="recommendation">Рекомендация</option>
+                                    <option value="advertising">Реклама</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="file">Прикрепить файлы (чертежи, фото)</label>
+                            <input type="file" id="file" name="attachments[]" accept="image/*,.pdf,.dwg,.dxf" multiple aria-describedby="file-hint">
+                            <small id="file-hint" class="file-hint">Можно прикрепить несколько файлов. Максимальный размер: 20 МБ</small>
+                        </div>
+                        <div class="form-progress">
+                            <div class="form-progress-bar" id="formProgressBar"></div>
+                            <span class="form-progress-text" id="formProgressText">0% заполнено</span>
+                        </div>
+                        <button type="submit" class="cta-button primary">Получить расчет</button>
+                        <p class="privacy-note">Отправляя заявку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/privacy-policy.html">Политикой конфиденциальности</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="LOGO AMNIS.jpg" alt="ООО «АМНИС»" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span style="display:none; font-weight: bold; color: white; font-size: 1.5rem;">ООО «АМНИС»</span>
+                    </div>
+                    <p class="footer-description">Геодезическая компания ООО «АМНИС». Выполняем все виды геодезических работ и лазерного сканирования по России.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Быстрые ссылки</h4>
+                    <ul>
+                        <li><a href="#services">Геодезическое сопровождение строительства</a></li>
+                        <li><a href="#services">Фасадная съемка</a></li>
+                        <li><a href="#services">Лазерное сканирование</a></li>
+                        <li><a href="#services">Топографическая съемка</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p><a href="tel:+79216253441">+7 (921) 625-34-41</a></p>
+                    <p><a href="mailto:amnis-info@yandex.ru">amnis-info@yandex.ru</a></p>
+                    <p>196084, г. Санкт-Петербург, Митрофаньевское ш., д. 27 лит. А, офис 10/6</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Социальные сети</h4>
+                    <div class="footer-social-links">
+                        <a href="https://t.me/amnis_geo_bot" target="_blank" class="social-link telegram">Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ООО «АМНИС». Все права защищены.</p>
+                <div class="footer-legal">
+                    <a href="/privacy-policy.html">Политика конфиденциальности</a>
+                    <span>|</span>
+                    <a href="/requisites">Реквизиты компании</a>
+                    <span>|</span>
+                    <a href="/offer-agreement">Договор оферты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Callback -->
+    <div id="callbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Закажите обратный звонок</h2>
+            <p>Укажите ваш номер телефона и наш менеджер перезвонит вам в течение 15 минут</p>
+            <form class="callback-form" id="callbackForm" action="telegram.php" method="POST">
+                <!-- Honeypot поле для защиты от спама (скрыто от пользователей) -->
+                <input type="text" name="website" style="display:none !important; visibility:hidden; position:absolute; left:-9999px;" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="name" value="Обратный звонок">
+                <input type="hidden" name="service" value="Обратный звонок">
+                <input type="hidden" name="email" value="">
+                <input type="hidden" name="message" value="Запрос на обратный звонок">
+                <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+                <button type="submit" class="cta-button primary">Перезвонить мне</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- City Selector Modal -->
+    <div id="citySelectorModal" class="city-selector-modal">
+        <div class="city-selector-content">
+            <h3>Ваш город Санкт-Петербург?</h3>
+            <div class="city-selector-buttons">
+                <button class="city-btn city-btn-primary" id="cityConfirmBtn">Да</button>
+                <button class="city-btn city-btn-secondary" id="cityChangeBtn">Выбрать другой город</button>
+                <button class="city-btn city-btn-link" id="citySkipBtn">Продолжить без города</button>
+            </div>
+            <div class="city-selector-list" id="citySelectorList" style="display: none;">
+                <input type="text" id="citySearchInput" placeholder="Поиск города..." class="city-search-input">
+                <div class="cities-grid" id="citiesGrid">
+                    <button class="city-option" data-city="Санкт-Петербург">Санкт-Петербург</button>
+                    <button class="city-option" data-city="Москва">Москва</button>
+                    <button class="city-option" data-city="Новосибирск">Новосибирск</button>
+                    <button class="city-option" data-city="Екатеринбург">Екатеринбург</button>
+                    <button class="city-option" data-city="Казань">Казань</button>
+                    <button class="city-option" data-city="Нижний Новгород">Нижний Новгород</button>
+                    <button class="city-option" data-city="Челябинск">Челябинск</button>
+                    <button class="city-option" data-city="Самара">Самара</button>
+                    <button class="city-option" data-city="Омск">Омск</button>
+                    <button class="city-option" data-city="Ростов-на-Дону">Ростов-на-Дону</button>
+                    <button class="city-option" data-city="Уфа">Уфа</button>
+                    <button class="city-option" data-city="Красноярск">Красноярск</button>
+                    <button class="city-option" data-city="Воронеж">Воронеж</button>
+                    <button class="city-option" data-city="Пермь">Пермь</button>
+                    <button class="city-option" data-city="Волгоград">Волгоград</button>
+                    <button class="city-option" data-city="Краснодар">Краснодар</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget (Floating Buttons) -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-widget-buttons">
+            <a href="https://t.me/amnis_geo_bot" target="_blank" class="chat-button telegram-btn" aria-label="Написать в Telegram" title="Telegram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.174 1.858-.924 6.664-1.304 8.844-.168.96-.5 1.281-.82 1.313-.7.063-1.23-.461-1.908-.902-1.056-.693-1.653-1.124-2.678-1.801-1.185-.78-.417-1.21.258-1.912.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.118.095.151.223.167.313.015.09.033.297.018.461z"/>
+                </svg>
+                <span class="chat-button-text">Telegram</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Cookie Banner -->
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-banner-content">
+            <div class="cookie-banner-text">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <p>Мы используем cookie, чтобы сделать сайт максимально удобным для вас. <a href="/privacy-policy.html" target="_blank">Ознакомиться с политикой использования cookies</a>.</p>
+            </div>
+            <div class="cookie-banner-buttons">
+                <button class="cookie-btn cookie-btn-accept" id="cookieAcceptBtn">Принять</button>
+                <button class="cookie-btn cookie-btn-decline" id="cookieDeclineBtn">Отклонить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics -->
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        // Замените XXXXXXXX на ваш номер счетчика Яндекс.Метрики
+        // ym(XXXXXXXX, "init", {clickmap:true,trackLinks:true,accurateTrackBounce:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/XXXXXXXX" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        // Замените G-XXXXXXXXXX на ваш ID Google Analytics
+        // window.dataLayer = window.dataLayer || [];
+        // function gtag(){dataLayer.push(arguments);}
+        // gtag('js', new Date());
+        // gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <!-- Video Handler -->
+    <script>
+    (function() {
+        function initVideo() {
+            const videoItem = document.querySelector('.video-item');
+            const videoModal = document.getElementById('videoModal');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoModalClose = document.querySelector('.video-modal-close');
+            if (!videoItem || !videoModal || !videoPlayer) return;
+            videoItem.onclick = function() {
+                
+                // Очищаем предыдущее содержимое
+                videoPlayer.innerHTML = '';
+                
+                // Создаем видео-элемент программно с правильными атрибутами
+                const videoElement = document.createElement('video');
+                videoElement.src = 'videos/Video_RS-10.mp4';
+                videoElement.controls = true;
+                videoElement.setAttribute('playsinline', '');
+                videoElement.setAttribute('webkit-playsinline', '');
+                videoElement.setAttribute('preload', 'metadata');
+                videoElement.setAttribute('x-webkit-airplay', 'allow');
+                videoElement.style.width = '100%';
+                videoElement.style.height = 'auto';
+                videoElement.style.borderRadius = '4px';
+                videoElement.style.display = 'block';
+                
+                // Предотвращаем открытие в отдельном окне
+                videoElement.addEventListener('webkitbeginfullscreen', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, false);
+                videoElement.addEventListener('webkitendfullscreen', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, false);
+                
+                // Блокируем контекстное меню, которое может открыть видео в отдельном окне
+                videoElement.addEventListener('contextmenu', function(e) {
+                    e.preventDefault();
+                    return false;
+                }, false);
+                
+                // Предотвращаем двойной клик, который может открыть полноэкранный режим
+                videoElement.addEventListener('dblclick', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }, false);
+                
+                // Добавляем видео в контейнер
+                videoPlayer.appendChild(videoElement);
+                
+                // Показываем модальное окно
+                videoModal.style.display = 'flex';
+                videoModal.style.alignItems = 'center';
+                videoModal.style.justifyContent = 'center';
+                document.body.style.overflow = 'hidden';
+                
+                // Запускаем воспроизведение
+                videoElement.play().catch(function() {});
+            };
+            
+            if (videoModalClose) {
+                videoModalClose.onclick = function() {
+                    videoModal.style.display = 'none';
+                    videoPlayer.innerHTML = '';
+                    document.body.style.overflow = '';
+                };
+            }
+            
+            videoModal.onclick = function(e) {
+                if (e.target === videoModal) {
+                    videoModal.style.display = 'none';
+                    videoPlayer.innerHTML = '';
+                    document.body.style.overflow = '';
+                }
+            };
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initVideo);
+        } else {
+            initVideo();
+        }
+    })();
+    </script>
+    
+    <script src="script.js?v=23"></script>
+    <script src="map-init.js?v=6" defer></script>
+</body>
+</html>

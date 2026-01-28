@@ -1,0 +1,36 @@
+# Robots.txt для сайта ООО «АМНИС»
+# https://amnisgeo.ru
+
+User-agent: *
+Allow: /
+
+# Исключить служебные страницы и файлы
+Disallow: /thank-you.php
+Disallow: /telegram.php
+Disallow: /add-projects.html
+Disallow: /*.json$
+Disallow: /assets/data/
+
+Allow: /assets/img/
+Allow: /assets/video/
+Allow: /styles.css
+Allow: /script.js
+Allow: /calculator.js
+
+Host: https://amnisgeo.ru
+Sitemap: https://amnisgeo.ru/sitemap.xml
+
+# Яндекс
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+# Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
